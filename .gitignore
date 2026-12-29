@@ -1,0 +1,5 @@
+.env
+node_modules/
+datasets/
+*.log
+.impeccable/hook.cache.json

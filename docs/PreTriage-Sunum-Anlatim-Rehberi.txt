@@ -1,0 +1,310 @@
+PRETRIAGE — SUNUMDA NASIL ANLATILIR?
+Adım adım konuşma rehberi · 6–7 dakikalık anlatım + canlı demo
+Hazırlayanlar: Ahmet (kod), Öymen (araştırma ve yeni özellik listesi), Taha (rapor, metin, PDF)
+İlgili dosyalar: PreTriage-Proje-Raporu-Guncel.pdf · uygulama: http://localhost:3000
+
+======================================================================
+1) TEK CÜMLEDE SUNUMUN OMURGASI
+======================================================================
+
+  Problem  →  Çözüm  →  Canlı demo  →  Güvenlik/teknik  →  Test kanıtı  →  Dürüst sınır + kapanış
+
+Ezberlenecek cümle:
+  "Hasta muayeneden önce 30 saniyede bilgi veriyor; hekim ekranına tanı içermeyen,
+   önceliklendirilmiş Türkçe bir not düşüyor. Yapay zekâ çökse bile sistem çalışmaya
+   devam ediyor."
+
+Altın kural: Özellikleri tek tek sayma. "Neden yaptık, ne işe yarıyor, nerede güvenli,
+neyi yapmadık" ekseninde anlat. Hoca liste değil; problemi anladığını, çalışan bir
+çözüm ürettiğini ve sınırlarını bildiğini görmek ister.
+
+
+======================================================================
+2) BAŞLAMADAN ÖNCE 5 DAKİKALIK HAZIRLIK (kontrol listesi)
+======================================================================
+
+  [ ] Proje klasöründe "node server.js" çalışıyor mu? http://localhost:3000 açılıyor mu?
+  [ ] Tarayıcıda yalnızca uygulama sekmesi açık; PDF ve gereksiz sekmeler kapalı.
+  [ ] Bildirimler / WhatsApp / e-posta bildirimleri sessize alındı.
+  [ ] Ekran yansıtma çözünürlüğü 1366x768 veya 1440x900; tarayıcı %100 zoom.
+  [ ] Ses açık mı? (Yeni hasta bildirimi için; istemezsen hoparlör düğmesinden kapatılabilir.)
+  [ ] Demo bir kez denenip "Sıfırla" ile başa alındı (ilk tıklama gecikmesin).
+  [ ] PDF raporu (PreTriage-Proje-Raporu-Guncel.pdf) ayrı bir pencerede hazır, ama
+      sunum sırasında üstte tutulmuyor; sadece gerektiğinde gösteriliyor.
+  [ ] Google API anahtarı yoksa üzülme: uygulama otomatik Akıllı Kural Motoru ile çalışır.
+      Bu bir eksik değil, anlatacağın güvenlik özelliğidir.
+
+
+======================================================================
+3) ZAMAN PLANI (6–7 dakika)
+======================================================================
+
+  0:00 – 0:45   Açılış: problem ve tek cümlelik çözüm          (Öymen)
+  0:45 – 1:30   Ne yaptık? Bölünmüş ekran + hibrit AI + 3 kural (Öymen)
+  1:30 – 4:15   CANLI DEMO: kırmızı vaka baştan sona            (Ahmet)
+  4:15 – 5:15   Mimari, 7 doğrulama katmanı, klinik güvenlik    (Ahmet)
+  5:15 – 6:00   Testler, veri setleri, erişilebilirlik          (Taha)
+  6:00 – 6:30   Ekip katkısı, dürüst sınırlar ve kapanış        (Taha)
+
+Tek kişi anlatacaksan aynı sırayı koru; süreyi 5 dakikaya indirmek için demoda
+SOAP ve kuyruk adımlarını atla, PDF/FHIR ve triyaj üzerinde dur.
+
+3 kişi anlatacaksan geçiş cümleleri:
+  Öymen → Ahmet: "Şimdi kod tarafında bunun nasıl çalıştığını Ahmet gösterecek."
+  Ahmet → Taha:   "Test ve rapor tarafını, yani bunun gerçekten çalıştığının kanıtını Taha anlatacak."
+
+
+======================================================================
+4) BAŞLANGIÇ: İLK 45 SANİYE NE SÖYLENİR?
+======================================================================
+
+  "Hocam, poliklinikte hasta içeri girmeden önce ilk dakikalar şikayeti tekrar dinlemekle
+   geçiyor. Notlar dağınık, yabancı dilde iletişim zorlaşıyor ve yoğunlukta kırmızı
+   bayraklar gözden kaçabiliyor. Biz bu üç soruna birlikte çözüm aradık."
+
+  "PreTriage, özel hastane poliklinikleri için akıllı bir ön triyaj ve ön anamnez
+   prototipi. Hasta soldaki telefon formunu yaklaşık 30 saniyede dolduruyor; doktor
+   sağdaki HBYS ekranında tanı içermeyen, önceliklendirilmiş Türkçe bir not görüyor."
+
+  "Üç değişmezimiz var: tanı koymaz, ilaç veya tedavi önermez, hastanın vermediği
+   bilgiyi eklemez. Hekim onaylamadan not kilitlenmez."
+
+İlk 45 saniyede ekranda ne olsun?
+  Uygulamanın açılış ekranı (boş HBYS + telefon formu). Henüz demo başlatma; önce problemi anlat.
+
+
+======================================================================
+5) RAPORU SAYFA SAYFA NASIL ANLATIRSIN? (PDF eşliğinde)
+======================================================================
+
+KAPAK (Sayfa 1)
+  - "PreTriage" adını ve alt başlığı göster: Akıllı Ön Triyaj ve Ön Anamnez SaaS.
+  - Alttaki 4 sayıyı göster: 37 özellik · 4 branş · 54/54 test · 15 ekranda 0 erişilebilirlik ihlali.
+  - Tek cümleyi söyle, sonra "isterseniz önce canlı demoyu göstereyim" diye geç.
+
+ÖNSÖZ + PROJE KÜNYESİ (Sayfa 2)
+  - Neden yaptığımızı 2 cümlede özetle: gerçek poliklinik problemi + yapay zekâyı güvenli kullanma.
+  - Künyede teknolojiyi göster: Node.js bağımlılıksız sunucu, HTML/CSS/JS, Google Gemini
+    (opsiyonel, sunucu tarafında), FHIR R4. "Tek komutla çalışır, veritabanı gerekmez."
+  - Ekip satırını göster: Ahmet kod, Öymen araştırma/özellik listesi, Taha rapor/PDF.
+
+NEDEN BU PROJEYİ SEÇTİK? + ÇALIŞMA SÜRECİ (Sayfa 3)
+  - Soldaki "Problem: üç sürtünme noktası" kartını göster: zaman, dil/erişim, güvenlik.
+  - Sağdaki "Çözüm" kartını göster: hasta tarafı form, HBYS tarafı not, güvenlik ağı.
+  - Çalışma sürecini tek cümlede anlat: "Küçük çalışan parçalar ürettik, her birini
+    tarayıcıda ve testlerle doğruladık, sonra yeni özelliğe geçtik."
+  - Alttaki ekip görev dağılımı kartını gösterip "bu iş bölümüyle ilerledik" de.
+
+PROJE BASAMAKLARI (Sayfa 4)
+  - Sekiz adımı tek tek okuma! 3 kritik adımı seç:
+      2. adım: bölünmüş ekran ve 7 adımlı form
+      4. adım: hibrit AI ve 7 doğrulama katmanı (üzerinde en çok dur)
+      7. adım: ikinci 15 özellik, Google Gemini, sadeleşen arayüz
+  - "En önemli dersimiz: iyi demo, özellik sayısı değil; çalışan mutlu yol + bozulmayan
+    yedek yol + dürüst sınırlar." cümlesini mutlaka söyle.
+
+ÖZELLİKLER (Sayfa 5)
+  - 37 özelliği tek tek sayma! Dört kutuya işaret ederek grupla:
+      Hasta deneyimi: 7 adım, TR/EN/AR, ses, belge, vücut haritası, KVKK.
+      Klinik karar desteği: triyaj, alerji kapısı, çakışma/çapraz reaktivite, koşullu sorular.
+      Hekim/HBYS: dört bölümlü not, SOAP, fark, Kural ↔ LLM, onay, PDF, FHIR.
+      Yönetici: ROI, canlı kuyruk, branş değiştirici, hibrit AI yedeği.
+  - "Hepsini demoda göstereceğim" diyerek geç.
+
+MİMARİ + HİBRİT AI + GÜVENLİK (Sayfa 6)
+  - Üstteki üç kutuyu göster: Tarayıcı → Yerel Node sunucu → Google Gemini / Kural Motoru.
+  - Vurgula: "API anahtarı tarayıcıya hiç verilmiyor, üst çubukta anahtar alanı bile yok."
+  - 7 doğrulama katmanını hızlıca say; 2 tanesini açıkla: birebir sadakat ve otomatik yedek.
+  - Sağdaki "Klinik güvenlik sözleşmesi" kutusunu göster: onaya kadar taslak, triyaj tanı değil,
+    hasta beyanı ölçümler "hekim doğrulamalı", kırmızı bayrakta 112 yönlendirmesi.
+  - Şekil 1'e kısaca işaret et: "Bu, kırmızı vakada HBYS ekranı."
+
+TEST + VERİ SETLERİ (Sayfa 7)
+  - Sayıları göster: 54/54 birim testi, 79/79 Playwright kontrolü, 15 ekranda 0 axe ihlali.
+  - "Sadece çalışıyor gibi görünmüyor; ölçtük ve ekran görüntüleriyle doğruladık" de.
+  - Veri setlerini tek cümlede anlat: MTSamples (not formatı), Synthea (sentetik ilaç/hastalık),
+    MIMIC-IV-ED Demo (triyaj etiketleri). "Ham veriyi uygulamaya kopyalamadık."
+  - Şekil 2: Kural ↔ LLM karşılaştırmasını göster: "Jüriye aynı vakanın iki çıktısını yan yana
+    gösterebiliyoruz; LLM çıktısı doğrulanmadan ekrana düşmüyor."
+
+SONUÇ + DÜRÜST SINIRLAR (Sayfa 8)
+  - "Ne öğrendik?" sorusunun cevabı: güvenli AI'ın anahtarı büyük model değil; açık kurallar,
+    doğrulanabilir çıktı ve yedek yol.
+  - "Dürüst sınırlar" kutusunu göster ve saklamadan söyle: tıbbi cihaz değil, tek sahte hasta,
+    oturum bellekte, gerçek HBYS yazımı yok, canlı LLM anahtarı .env ister.
+  - "Sonraki adımlar" kutusundan 2 madde söyle: gerçek HBYS/FHIR entegrasyonu, kimlik doğrulama
+    ve kalıcı denetim kaydı.
+
+KAYNAKÇA + EKİP (Sayfa 9)
+  - Kaynakçayı okuma; "Veri setleri ve standartlar kaynakçada, lisans notları datasets/README.md'de" de.
+  - Ekip kartlarını göster: Ahmet kod, Öymen araştırma ve yeni özellik listesi, Taha rapor/PDF.
+  - Buradan kapanışa geç.
+
+
+======================================================================
+6) CANLI DEMO REÇETESİ (asıl fark burada oluşur)
+======================================================================
+
+Başlamadan: Tarayıcıda uygulama açık, branş "Kardiyoloji", form boş.
+Her adımda önce ne yapacağını söyle, sonra tıkla. Tek tıkla, kısa cümlelerle ilerle.
+
+ADIM 1 — Kırmızı vaka gelsin
+  Tıkla: "Jüri Demo Vakasını Doldur"
+  Söyle: "Hasta kırmızı bayraklı göğüs sıkışması vakası: nefes darlığı, sol kola yayılan ağrı,
+          soğuk terleme, dinlenirken de devam ediyor."
+  Göster: Sağ üstte kırmızı triyaj rozeti "Kırmızı · Acil Değerlendirme Önceliği · 100/100",
+          kırmızı uyarı bandı, yeni hasta bildirimi/ses.
+
+ADIM 2 — Klinik bayraklar ve akıllı kart
+  Göster: Altındaki bayraklar: Alerji bildirimi (Penisilin + reaksiyon + şiddet), Çapraz
+          reaktivite hatırlatması, Son 6 ay tetkik öyküsü, Erişilebilirlik/refakatçi, düzenli ilaç.
+  Göster: Hasta kartındaki önceki ziyaret karşılaştırması: "Ağrı 4/10 → 7/10 (+3)", TA farkı.
+  Söyle: "Bunlar tanı değil; hekimin gözden kaçırmaması gereken bilgi bayrakları."
+
+ADIM 3 — Triyaj nasıl hesaplandı?
+  Tıkla: Kırmızı triyaj rozeti → açılan pencere.
+  Söyle: "Kural tamamen deterministik: uyarı semptomu sayısı ve istirahatte sürmesi puanı
+          belirliyor. Ölçümler tek başına puanı değiştirmiyor, ayrı uyarıyor."
+
+ADIM 4 — Hekim notu, fark ve SOAP
+  Göster: Dört bölümlü not: ANA ŞİKAYET VE SÜRE / ÖYKÜ ÖZETİ / TIBBİ GEÇMİŞ VE İLAÇLAR /
+          İLİŞKİLİ UYARI SEMPTOMLARI.
+  Yap: Notun sonuna bir satır yaz (ör. "Hekim notu: ek satır.") → "Fark" düğmesine bas.
+  Söyle: "İlk yapılandırılmış not ile hekimin düzenlediği son not arasındaki farkı satır satır
+          gösterebiliyoruz; denetim izine de yazılıyor."
+  Tıkla: "SOAP Formatına Çevir" → S / O / A / P görünümünü göster → "Dört Bölümlü Nota Dön".
+
+ADIM 5 — Kırmızı bayrak protokolü
+  İşaretle: "Kırmızı Bayrak Protokol Kontrol Listesi"nden ilk adımı işaretle (EKG çekildi).
+  Söyle: "Kırmızı triyajda branşa özel 3 adımlı bir kontrol listesi var; işaretlemeler
+          denetim izine ve PDF raporuna geçiyor."
+
+ADIM 6 — Onay, kilit ve PDF
+  Tıkla: "HBYS'ye Tek Tıkla Onayla"
+  Söyle: "Not artık salt okunur; hekim imzası zamanıyla kilitlendi."
+  Tıkla: "PDF / Yazdır" → yazdırma penceresi açılır. (Gerçekten kaydetmek istersen
+          "PDF olarak kaydet" seç; sunumda pencereyi gösterip kapatman yeterli.)
+  Söyle: "Onaydan önce 'TASLAK' filigranlı, onaydan sonra imzalı nihai rapor üretiyor."
+
+ADIM 7 — Özgün yanıtlar, denetim izi ve FHIR
+  Tıkla: "Hastanın Özgün Yanıtlarını Gör"
+  Göster: Alerji durumu, reaksiyon/şiddet, zaman çizelgesi, son tetkikler, önceki ziyaret,
+          KVKK onayı (sürüm + zaman), İşlem Geçmişi (Denetim İzi).
+  Göster: Alttaki yeşil rozet "FHIR R4 şema: 7/7 ✓" → "FHIR R4 indir" (istersen indir).
+  Söyle: "Her şey kaynağına kadar izlenebilir; FHIR paketi zorunlu alanlar için doğrulanıyor."
+  Kapat: "Kapat".
+
+ADIM 8 — Sıra, dil ve branş (zaman varsa)
+  Tıkla: "Sıradaki Hastalar" → M. K. kırmızı öncelikle ilk sırada, "Tahmini bekleme: 0 dk".
+  Kapat.
+  Göster (kısa): Telefondaki "TR / EN / AR" düğmesiyle dilin değiştiğini, hastanın kendi
+          dilinde doldurabildiğini söyle. (Aşırı detaya girme.)
+  Göster (kısa): Branş seçimini "KBB" yap → formun, soruların ve HBYS başlığının anında
+          değiştiğini söyle. Sonra tekrar "Kardiyoloji" yap.
+  Tıkla (istersen): "ROI" → "400 muayene, %70 kullanım, 22 gün, 3,5 dk varsayımıyla aylık
+          yaklaşık 359 saat tasarruf" de. Kapat.
+
+DEMODA TAKILIRSAN:
+  - Bir şey ters giderse panik yapma; "Sıfırla" düğmesine bas veya sayfayı yenile, tekrar dene.
+  - Google API anahtarı yoksa/geçersizse uygulama kural motoruyla çalışır. Bunu şöyle anlat:
+    "Şu an LLM anahtarı olmadan çalışıyor; tasarım gereği yedek motor devrede. Anahtar
+     .env dosyasına girildiğinde aynı akış Google Gemini ile de çalışıyor."
+  - Yazdırma penceresi açılmazsa "PDF / Yazdır"ın taslak/nihai raporu hazırladığını söyle,
+    rapordaki örneği göster.
+
+
+======================================================================
+7) NEYİN ÜZERİNDE DURMALISIN? (en fazla puan getiren 6 nokta)
+======================================================================
+
+  1. ÜÇ DEĞİŞMEZ: Tanı yok, ilaç/tedavi önerisi yok, uydurma bilgi yok; hekim onayı olmadan kilit yok.
+  2. HİBRİT AI + YEDEK: LLM yalnızca yapılandırır; 7 doğrulama katmanı vardır; hata olursa
+     deterministik kural motoru devralır. "Yapay zekâ çökse bile sistem çalışır."
+  3. BÖLÜNMÜŞ EKRAN: Solda hasta deneyimi (7 adım, TR/EN/AR, erişilebilir), sağda hekimin
+     gerçek iş akışı (triyaj, bayraklar, not, onay, PDF, FHIR).
+  4. GÜVENLİK VE İZLENEBİLİRLİK: KVKK onayı sürüm + zaman, denetim izi, kaynak yanıtlar,
+     FHIR R4 ve şema doğrulama.
+  5. KANIT: 54/54 birim testi, 79/79 uçtan uca kontrol, 15 ekranda 0 erişilebilirlik ihlali,
+     gerçek ekran görüntüleriyle düzen doğrulaması.
+  6. EKİP VE DÜRÜSTLÜK: Ahmet kod, Öymen araştırma/özellik listesi, Taha rapor/PDF; sınırları saklamadan söylemek.
+
+NEYİ HIZLI GEÇ:
+  - 37 özelliğin tamamını tek tek sayma (4 grubu göster, 5–6 tanesini demoda göster).
+  - Veri setlerinin satır sayıları, SHA-256, lisans ayrıntıları (kaynakçada var).
+  - Regex/teknik dosya isimleri (core.js, llm.js) — sadece mimari kutusunda göster.
+  - Kapanışta yeni özellik anlatmaya başlama; "sonraki adımlar" deyip bitir.
+
+
+======================================================================
+8) NASIL BİTİRİRSİN? (son 30 saniye)
+======================================================================
+
+  "Özetle PreTriage; hastanın 30 saniyesini hekimin zamanına, dağınık bilgiyi tanı içermeyen
+   yapılandırılmış bir nota çeviriyor. Yapay zekâ birinci tercih, kural motoru ise hiç
+   bozulmayan güvenlik ağı. Neyi yapmadığımızı da biliyoruz: tanı koymuyor, ilaç önermiyor,
+   hekimin yerine karar vermiyor."
+
+  "Ekipte Ahmet kodu yazdı, Öymen araştırma ve eklenecek yeni özellikleri çıkardı,
+   Taha raporları, metinleri ve PDF'leri hazırladı."
+
+  "Dinlediğiniz için teşekkürler; sorularınızı alabilirim."
+
+Son cümleden sonra ekranda ne kalsın?
+  Kırmızı vaka ve onaylı HBYS ekranı (veya raporun kapak sayfası) açık kalsın; sorular gelirken
+  hocanın görebileceği somut çıktı orada dursun.
+
+
+======================================================================
+9) GELMESİ MUHTEMEL SORULAR VE KISA CEVAPLAR
+======================================================================
+
+S: Bu sistem tanı koyuyor mu?
+C: Hayır. Tanı, olası hastalık ve tedavi önerisi bilinçli olarak yasak; LLM çıktısı bu dili
+   kullanırsa güvenlik filtresi reddediyor ve kural motoru devreye giriyor. Karar hekimin.
+
+S: Yapay zekâ yanlış yazarsa ne olur?
+C: Taslak yedi doğrulama katmanından geçiyor: izinli değerler, JSON biçimi, klinik dil filtresi,
+   birebir sadakat, seçilmeyen seçenek yasağı, yeni kelime yasağı. En küçük hatada kural motoru devralır.
+
+S: API anahtarı yokken çalışıyor mu?
+C: Evet, tamamen çalışıyor. Anahtar yoksa veya istek başarısızsa deterministik kural motoru
+   özeti üretiyor; bu bir hata değil, tasarımın yedek yolu.
+
+S: Veri gizliliği / KVKK nasıl sağlanıyor?
+C: Veriler tarayıcı belleğinde işleniyor, harici veritabanı yok; KVKK onayı metin sürümü ve
+   zaman damgasıyla denetim izine geçiyor. Gerçek kullanım için kurum politikası ve hukuk onayı
+   gerektiğini de belirtiyoruz; bu bir prototip.
+
+S: Neden bu kadar çok özellik? Hangisi asıl?
+C: Ana değer üç yerde: bölünmüş ekranla hasta deneyimi, hekim için güvenli yapılandırılmış not
+   ve hibrit AI'nin otomatik yedeği. Diğerleri bu üçünü gerçek iş akışına tamamlıyor.
+
+S: En zor kısım neydi?
+C: LLM çıktısının hastanın söylediğinden sapmamasını garanti etmek ve 1366x768 gibi kısa
+   ekranlarda her şeyi katlanma çizgisinin üstünde tutmaktı; ikisini de testlerle çözdük.
+
+S: Veri setlerini kullandınız mı?
+C: MTSamples not yapısına, Synthea sentetik ilaç/hastalık örüntülerine, MIMIC-IV-ED Demo triyaj
+   etiketlerine ilham verdi. Ham veriyi uygulamaya kopyalamadık, lisans notları datasets/README.md'de.
+
+S: Gerçek hastanede kullanılabilir mi?
+C: Şu haliyle hackathon prototipi; tıbbi cihaz değil. Gerçek kullanım için HBYS entegrasyonu,
+   kimlik doğrulama, kalıcı kayıt ve klinik danışman doğrulaması gerekir; bunlar sonraki adımlarda.
+
+S: Ekipte kim ne yaptı?
+C: Ahmet kodu yazdı; Öymen araştırma yapıp eklenebilecek yeni özellikleri listeledi ve destek verdi;
+   Taha raporları, metinleri ve PDF'leri hazırladı.
+
+
+======================================================================
+10) TEK BAKIŞTA KOPYA KAĞIDI (ezberlenecek 6 cümle)
+======================================================================
+
+  1. "Hasta 30 saniyede bilgi veriyor, hekim tanı içermeyen öncelikli bir not görüyor."
+  2. "Tanı koymaz, ilaç önermez, veri uydurmaz; hekim onayı olmadan kilitlenmez."
+  3. "LLM yalnızca yapılandırır; 7 doğrulama katmanı ve otomatik kural motoru yedeği var."
+  4. "API anahtarı tarayıcıya hiç verilmez; anahtar yoksa sistem yine çalışır."
+  5. "54/54 birim testi, 79/79 uçtan uca kontrol, 15 ekranda 0 erişilebilirlik ihlali."
+  6. "Ahmet kod, Öymen araştırma ve özellik listesi, Taha rapor ve PDF."
+
+Başarılar!

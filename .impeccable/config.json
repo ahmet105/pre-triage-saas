@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-17T06:38:44.134Z",
+        "reason": "Used only for the single patient-stage display headline; every control and HBYS label uses Manrope. It is an intentional editorial pairing, not the primary interface face."
+      }
+    ]
+  }
+}

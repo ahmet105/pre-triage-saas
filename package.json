@@ -1,0 +1,14 @@
+{
+  "name": "pretriage-pre-anamnesis-demo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Hackathon prototype: Turkish smart pre-triage and pre-anamnesis SaaS with multi-specialty forms, TR/EN/AR patient intake, hybrid LLM + rule-based summarizer, and an HBYS physician workspace.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

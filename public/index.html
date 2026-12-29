@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PreTriage — ayaktan poliklinikler için akıllı ön triyaj, çok dilli ön anamnez ve HBYS karar destek demosu.">
+  <meta name="color-scheme" content="light">
+  <title>PreTriage — Akıllı Ön Triyaj ve Ön Anamnez</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/core.js" defer></script>
+  <script src="/i18n.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-sprite" hidden aria-hidden="true" focusable="false">
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4"/><path d="M10.5 12.5 20 3m-4 4 3 3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.2A9.7 9.7 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3.8 3.8M6.2 7.6C3.8 9.4 2.5 12 2.5 12s3.5 6 9.5 6c1.5 0 2.8-.3 4-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9L11 3.5Z"/><path d="M18.8 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.8 12a8.2 8.2 0 1 0 2.5-5.9L3.8 8.4"/><path d="M3.8 4v4.4h4.4"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h15m-5.5-5.5L19.5 12 14 17.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7M12 14.3v2.4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 21.2 19.5H2.8L12 3.8Z"/><path d="M12 9.5v4.3"/><circle cx="12" cy="16.6" r=".9"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.4c0 4.3-2.8 7.7-7 9.4-4.2-1.7-7-5.1-7-9.4V6l7-2.8Z"/><path d="M8.8 12.1l2.2 2.2 4.2-4.4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.2"/><rect x="10" y="10" width="4" height="4" rx="1"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3.5h6.5L18.5 8v12.5h-11.5V3.5Z"/><path d="M13.5 3.5V8h5M9.5 12h5.5M9.5 15.5h5.5"/></symbol>
+    <symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M5 3.5v5a4 4 0 0 0 8 0v-5"/><path d="M5 3.5h2M11 3.5h2M9 12.5v2.5a4.5 4.5 0 0 0 9 0v-2"/><circle cx="18" cy="11" r="2.2"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4.5 20.5V5.5l7-2.5v17.5M11.5 8.5h7v12M2.5 20.5h19"/><path d="M7.3 8.5h1M7.3 12h1M7.3 15.5h1M15 12h1M15 15.5h1"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 18v-3M9 18v-6M14 18V9M19 18V6"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M4 9.5a12 12 0 0 1 16 0M7 13a8 8 0 0 1 10 0M10 16.3a3.3 3.3 0 0 1 4 0"/><circle cx="12" cy="19" r=".8"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 26 24"><rect x="2.5" y="7.5" width="18" height="9" rx="2.6"/><path d="M23 11v2"/><rect x="4.8" y="9.8" width="12.5" height="4.4" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5.2"/><circle cx="12" cy="7.8" r=".9"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.2" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M15.8 5.1a3.2 3.2 0 0 1 0 6.2M17.2 14.3a6 6 0 0 1 4 5.7"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.7 7.7 0 0 1 0 11"/></symbol>
+    <symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5Z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4.5m-4.5 4.5L12 4.5 16.5 9"/><path d="M4.5 15.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3.5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 17l4.5-4.5 3.5 3.5 2.8-2.8 5.2 5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M8 16v-5M12 16V8M16 16v-3M20 16V6"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M19.5 8.5A8 8 0 0 0 5.2 7.2L3.8 9M3.8 4.5V9h4.5"/><path d="M4.5 15.5a8 8 0 0 0 14.3 1.3l1.4-1.8M20.2 19.5V15h-4.5"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8.5V4h10v4.5"/><rect x="4" y="8.5" width="16" height="8.5" rx="2"/><path d="M7 14h10v6H7z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 2H4.2l1.8-2Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v11H9.5L5.5 20v-3.5H4v-11Z"/><path d="M8 10h8M8 13h5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10 10.5v6M14 10.6v6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="12" rx="2.2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4.2-4.2L12 15l4.2-4.2"/><path d="M4.5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-1.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.4 4.4 6 6M18 18l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"/></symbol>
+  </svg>
+
+  <header class="control-bar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-bg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#0F3B5C"/><stop offset="1" stop-color="#071E33"/>
+          </linearGradient>
+        </defs>
+        <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#brand-bg)" stroke="rgba(95,227,200,.45)" stroke-width="1.2"/>
+        <path d="M11 29V11h7.2a5.6 5.6 0 0 1 0 11.2H13.6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M19 22h12M25 22v7.5" fill="none" stroke="#5FE3C8" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">Pre<span class="brand-accent">Triage</span></span>
+        <span class="brand-tag">Klinik Ön Anamnez</span>
+      </div>
+    </div>
+
+    <div class="control-right">
+      <div class="ai-cluster" role="group" aria-label="Branş seçimi">
+        <div class="select-wrap">
+          <label class="sr-only" for="specialtySelect">Branş</label>
+          <select id="specialtySelect" title="Branş seçimi (dinamik form motoru)">
+            <option value="cardiology">Kardiyoloji</option>
+            <option value="orthopedics">Ortopedi</option>
+            <option value="ent">KBB</option>
+            <option value="internal">Dahiliye</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="control-actions">
+        <button id="demoBtn" type="button" class="btn btn-demo" title="Seçili branşa ait tam bir hasta vakasını yükler ve HBYS'ye aktarır. Diğer vaka için tekrar tıklayın.">
+          <svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>
+          <span>Jüri Demo Vakasını Doldur</span>
+          <span class="demo-count" id="scenarioCount" aria-hidden="true">1/2</span>
+        </button>
+        <button id="roiBtn" type="button" class="btn btn-roi" title="Yönetici / Hastane KPI Paneli (ROI)" aria-label="Yönetici Hastane KPI Paneli">
+          <svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>
+          <span>ROI</span>
+        </button>
+        <button id="themeBtn" type="button" class="icon-button" aria-label="Karanlık moda geç" title="Karanlık moda geç" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use id="themeBtnIcon" href="#i-moon"/></svg>
+        </button>
+        <button id="resetBtn" type="button" class="icon-button" aria-label="Baştan başla" title="Baştan başla">
+          <svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="patient-panel" aria-label="Mobil hasta ön görüşmesi">
+      <svg class="ecg-trace" viewBox="0 0 760 260" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M0 140 H18 L28 140 L36 126 L44 154 L54 86 L66 170 L77 128 L88 140 H610 L620 140 L628 126 L636 156 L646 84 L658 170 L670 128 L682 140 H760"/>
+      </svg>
+
+      <div class="stage-head">
+        <div>
+          <p class="stage-kicker">Hasta ön görüşmesi · ~30 sn</p>
+          <h1 class="stage-title">Muayeneniz burada başlıyor.</h1>
+        </div>
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Hasta formu dili">
+          <button type="button" data-lang="tr" aria-pressed="true" title="Türkçe">TR</button>
+          <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" data-lang="ar" aria-pressed="false" title="العربية">AR</button>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-screen" id="phoneScreen">
+            <div class="phone-status" aria-hidden="true">
+              <span class="status-time">9:41</span>
+              <span class="dynamic-island"></span>
+              <span class="status-icons">
+                <svg class="icon status-icon"><use href="#i-signal"/></svg>
+                <svg class="icon status-icon"><use href="#i-wifi"/></svg>
+                <svg class="icon status-icon battery"><use href="#i-battery"/></svg>
+              </span>
+            </div>
+
+            <div class="phone-appbar">
+              <div class="phone-brand">
+                <svg class="phone-brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="phone-brand-bg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="#0F3B5C"/><stop offset="1" stop-color="#071E33"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#phone-brand-bg)" stroke="rgba(95,227,200,.45)" stroke-width="1.2"/>
+                  <path d="M11 29V11h7.2a5.6 5.6 0 0 1 0 11.2H13.6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M19 22h12M25 22v7.5" fill="none" stroke="#5FE3C8" stroke-width="3.4" stroke-linecap="round"/>
+                </svg>
+                <span>Pre<span class="brand-accent">Triage</span></span>
+              </div>
+              <span class="clinic-chip" id="phoneClinicChip">Kardiyoloji #2</span>
+            </div>
+
+            <div class="phone-progress" id="phoneProgress">
+              <div class="progress-meta">
+                <span id="progressLabel">Adım 1 / 6</span>
+                <span id="progressPct">17%</span>
+              </div>
+              <div class="progress-track" id="progressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="17" aria-label="Ön görüşme ilerlemesi">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+
+            <div class="phone-body" id="phoneBody"></div>
+            <div class="phone-footer" id="phoneFooter"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-foot" aria-label="Ön görüşme güvenceleri">
+        <span><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Gizlilik odaklı</span>
+        <span>Uygulama indirmeye gerek yok</span>
+        <span>Hekiminiz tarafından incelenir</span>
+      </div>
+    </section>
+
+    <section class="emr-panel" aria-label="Doktor HBYS poliklinik ekranı">
+      <div class="emr-bar" id="emrBar">
+        <div class="emr-bar-left">
+          <span class="emr-logo" aria-hidden="true"><svg class="icon"><use href="#i-building"/></svg></span>
+          <div class="emr-bar-title"><strong>HBYS</strong><span>Poliklinik Çalışma Alanı</span></div>
+        </div>
+        <div class="emr-bar-right">
+          <button type="button" class="queue-btn" id="queueBtn" title="Poliklinik sırası ve bekleme odası">
+            <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>
+            <span>Sıradaki Hastalar</span>
+            <span class="queue-count" id="queueCount">0/4</span>
+          </button>
+          <div class="emr-crumb" aria-label="Geçerli klinik">
+            <span>Poliklinik</span><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" id="emrCrumbClinic">Kardiyoloji #2</span>
+          </div>
+          <button type="button" class="emr-icon-btn" id="soundToggle" aria-pressed="true" aria-label="Yeni hasta sesli bildirimi açık" title="Yeni hasta sesli bildirimi: Açık">
+            <svg class="icon" aria-hidden="true"><use id="soundToggleIcon" href="#i-volume"/></svg>
+          </button>
+          <div class="emr-user">
+            <div class="emr-user-text"><strong>Dr. E. Kaya</strong><span id="emrUserDept">Kardiyoloji · Poliklinik</span></div>
+            <span class="emr-avatar" aria-hidden="true">EK</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="arrival-notice" id="arrivalNotice" role="status" hidden>
+        <span class="arrival-icon" aria-hidden="true"><svg class="icon"><use href="#i-bell"/></svg></span>
+        <span id="arrivalNoticeText">Yeni hasta ön anamnezi geldi</span>
+      </div>
+
+      <div class="emr-scroll" id="emrScroll">
+        <div class="emr-content">
+          <article class="patient-card" id="patientCard" aria-label="Hasta ve başvuru">
+            <div class="patient-main">
+              <div class="patient-avatar" aria-hidden="true">MK<span class="patient-avatar-dot"></span></div>
+              <div class="patient-info">
+                <div class="patient-title-row">
+                  <h2>Hasta: M. K.</h2>
+                  <span class="age-chip">48 yaş</span>
+                  <span class="intake-status" id="intakeStatus" data-state="waiting"><i aria-hidden="true"></i><span id="intakeStatusText">Ön anamnez bekleniyor</span></span>
+                  <button type="button" class="triage-badge" id="triageBadge" data-level="none" hidden title="Triyaj gerekçesini görmek için tıklayın"></button>
+                </div>
+                <p class="patient-meta">
+                  <span id="patientClinicMeta">Klinik: Kardiyoloji #2</span><span class="meta-sep" aria-hidden="true">·</span>
+                  <span>Başvuru: OP-20481</span><span class="meta-sep" aria-hidden="true">·</span>
+                  <span>Randevu 14:30</span>
+                </p>
+                <p class="vitals-line" id="vitalsLine" hidden></p>
+                <p class="compare-line" id="compareLine" hidden></p>
+              </div>
+            </div>
+            <div class="time-saved" title="Yapılandırılmış ön anamnez ile başvuru başına tahmini dokümantasyon süresi tasarrufu.">
+              <span class="time-saved-icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>
+              <div class="time-saved-text">
+                <span class="time-saved-label">Tahmini Hekim Zamanı Tasarrufu:</span>
+                <strong>~3,5 dk / başvuru</strong>
+              </div>
+            </div>
+          </article>
+
+          <div id="alertSlot" class="alert-slot" aria-live="assertive"></div>
+          <div id="clinicalFlags" class="clinical-flags" aria-live="polite" hidden></div>
+          <div id="missingData" class="missing-data" role="status" hidden></div>
+
+          <article class="note-card" id="noteCard" aria-labelledby="noteTitle">
+            <div class="note-head">
+              <div class="note-title-group">
+                <span class="note-icon" aria-hidden="true"><svg class="icon"><use href="#i-file"/></svg></span>
+                <div>
+                  <h2 class="note-title" id="noteTitle">HBYS — Ana Şikayet ve Ön Anamnez</h2>
+                  <p class="note-subtitle">Yapılandırılmış ön anamnez notu · hekim onayından önce düzenlenebilir</p>
+                </div>
+              </div>
+              <div class="note-head-actions">
+                <button type="button" class="note-tool-btn" id="copyBtn" disabled aria-label="Notu panoya kopyala" title="Notu panoya kopyala">
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                </button>
+                <span class="engine-badge" id="engineBadge" data-mode="empty">
+                  <svg class="icon" aria-hidden="true"><use id="engineBadgeIcon" href="#i-cpu"/></svg>
+                  <span id="engineBadgeText">Ön anamnez bekleniyor</span>
+                </span>
+              </div>
+            </div>
+
+            <div id="fallbackNotice" class="fallback-notice" role="status" hidden></div>
+
+            <div id="approveNotice" class="approve-notice" role="status" tabindex="-1" hidden>
+              <span class="approve-notice-icon" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></span>
+              <div class="approve-notice-text">
+                <strong>HBYS için onaylandı ve kilitlendi</strong>
+                <span id="approveNoticeText"></span>
+              </div>
+              <span class="approve-stamp"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>İmzalandı</span>
+            </div>
+
+            <ul class="note-vitals" id="noteVitals" aria-label="Hasta bildirimi ölçümler ve kan grubu" hidden></ul>
+
+            <div class="editor-wrap" id="editorWrap" data-state="empty">
+              <div class="editor-empty" id="editorEmpty">
+                <div class="empty-head">
+                  <svg class="icon empty-icon" aria-hidden="true"><use href="#i-stethoscope"/></svg>
+                  <h3>Ön anamnez bekleniyor</h3>
+                </div>
+                <p>Soldaki mobil formu tamamlayın veya yapılandırılmış ön anamnezin buraya gelmesini izlemek için jüri demosunu yükleyin.</p>
+                <button type="button" class="btn btn-soft" id="emptyDemoBtn">
+                  <svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>
+                  <span>Jüri Demo Vakasını Doldur</span>
+                </button>
+              </div>
+
+              <div class="editor-loading" id="editorLoading" hidden>
+                <div class="loading-head">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <div>
+                    <strong>Hasta yanıtları yapılandırılıyor…</strong>
+                    <span id="loadingSubtext">Mobil form yanıtları klinik ön nota dönüştürülüyor.</span>
+                  </div>
+                </div>
+                <div class="skeleton-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+
+              <textarea id="summaryEditor" class="summary-editor" aria-label="HBYS Ana Şikayet ve Ön Anamnez" spellcheck="false" readonly hidden></textarea>
+            </div>
+
+            <div class="note-meta-row">
+              <span id="noteMetaLeft">Henüz ön anamnez alınmadı.</span>
+              <span class="note-meta-tools">
+                <button type="button" class="meta-link-btn" id="diffBtn" disabled aria-label="İlk not ile düzenlenmiş not arasındaki farkı gör" title="İlk yapılandırılmış not ile hekimin düzenlediği son not arasındaki farkı görün">Fark</button>
+                <button type="button" class="meta-link-btn" id="compareAiBtn" disabled aria-label="Kural motoru ile LLM taslağını karşılaştır" title="LLM yanıtı alındığında kural motoru çıktısıyla doğrulanmış LLM taslağını yan yana görün">Kural ↔ LLM</button>
+              </span>
+              <span id="noteMetaRight"></span>
+            </div>
+
+            <div class="note-actions">
+              <button type="button" class="btn btn-primary" id="approveBtn" disabled>
+                <svg class="icon" aria-hidden="true"><use id="approveBtnIcon" href="#i-check"/></svg>
+                <span id="approveBtnText">HBYS'ye Tek Tıkla Onayla</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="rawBtn" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
+                <span>Hastanın Özgün Yanıtlarını Gör</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="soapBtn" disabled title="Notu S / O / A / P (SOAP) biçimine dönüştür">
+                <svg class="icon" aria-hidden="true"><use href="#i-sync"/></svg>
+                <span id="soapBtnText">SOAP Formatına Çevir</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="exportBtn" disabled title="Not geldiğinde PDF / yazdırma açılır">
+                <svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>
+                <span>PDF / Yazdır</span>
+              </button>
+              <span class="session-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Yalnızca demo oturumu · hiçbir şey kaydedilmez</span>
+            </div>
+          </article>
+
+          <div class="insight-grid" id="insightGrid" hidden>
+            <section class="info-card protocol-card" id="protocolCard" aria-labelledby="protocolTitle" hidden>
+              <div class="info-card-head">
+                <span class="info-icon" aria-hidden="true"><svg class="icon"><use href="#i-alert"/></svg></span>
+                <div>
+                  <h3 id="protocolTitle">Kırmızı Bayrak Protokol Kontrol Listesi</h3>
+                  <p>Kırmızı triyajda uygulanacak adımları işaretleyerek teyit edin; nihai karar hekimdedir.</p>
+                </div>
+                <span class="protocol-progress" id="protocolProgress">0/3</span>
+              </div>
+              <div class="protocol-list" id="protocolList"></div>
+            </section>
+            <section class="info-card followup-card" id="followUpCard" aria-labelledby="followUpTitle" hidden>
+              <div class="info-card-head">
+                <span class="info-icon" aria-hidden="true"><svg class="icon"><use href="#i-info"/></svg></span>
+                <div>
+                  <h3 id="followUpTitle">Hekime Sorulması Önerilen Ek Sorular</h3>
+                  <p>Hasta yanıtlarına göre, tanı içermeyen hedefli sorular.</p>
+                </div>
+              </div>
+              <ol class="followup-list" id="followUpList"></ol>
+            </section>
+            <section class="info-card attachments-card" id="attachmentsCard" aria-labelledby="attachmentsTitle" hidden>
+              <div class="info-card-head">
+                <span class="info-icon" aria-hidden="true"><svg class="icon"><use href="#i-image"/></svg></span>
+                <div>
+                  <h3 id="attachmentsTitle">Hasta Belgeleri</h3>
+                  <p>Hasta tarafından yüklenen tahlil / rapor önizlemeleri.</p>
+                </div>
+              </div>
+              <div class="attachment-grid" id="attachmentsList"></div>
+            </section>
+          </div>
+
+          <div class="workflow-strip" aria-label="Ön görüşme iş akışı durumu">
+            <div class="workflow-step" id="wfStepForm" data-state="idle">
+              <span class="wf-num">1</span>
+              <div><strong>Hasta formu</strong><span id="wfForm">Başlatılmadı</span></div>
+            </div>
+            <span class="wf-line" aria-hidden="true"></span>
+            <div class="workflow-step" id="wfStepAi" data-state="idle">
+              <span class="wf-num">2</span>
+              <div><strong>Yapılandırılmış özet</strong><span id="wfAi">Yanıtlar bekleniyor</span></div>
+            </div>
+            <span class="wf-line" aria-hidden="true"></span>
+            <div class="workflow-step" id="wfStepSign" data-state="idle">
+              <span class="wf-num">3</span>
+              <div><strong>Hekim onayı</strong><span id="wfSign">Bekliyor</span></div>
+            </div>
+            <span class="workflow-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Hasta beyanıdır, tanı değildir</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="rawDrawer" class="raw-drawer" aria-labelledby="rawTitle">
+    <div class="drawer-head">
+      <div>
+        <p class="drawer-kicker">Kaynak veri</p>
+        <h2 id="rawTitle">Hastanın Özgün Yanıtları</h2>
+        <p class="drawer-sub">Yapay zekâ ile yapılandırılmadan önce mobil formdaki ifadelerin aynısı.</p>
+      </div>
+      <button type="button" class="drawer-close" id="rawCloseX" aria-label="Özgün yanıtları kapat">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="rawBody"></div>
+    <div class="drawer-foot">
+      <span class="drawer-foot-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Düzenlenmemiş kaynak veri</span>
+      <div class="drawer-foot-actions">
+        <span class="fhir-validation" id="fhirValidation" hidden></span>
+        <button type="button" class="btn btn-secondary" id="fhirBtn" title="FHIR R4 Bundle (JSON) olarak indir">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>FHIR R4 indir</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="rawCloseBtn">Kapat</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="queueDrawer" class="raw-drawer queue-drawer" aria-labelledby="queueTitle">
+    <div class="drawer-head">
+      <div>
+        <p class="drawer-kicker">Poliklinik kuyruğu</p>
+        <h2 id="queueTitle">Sıradaki Hastalar</h2>
+        <p class="drawer-sub">Bekleme odası ve ön anamnez durumu.</p>
+      </div>
+      <button type="button" class="drawer-close" id="queueCloseX" aria-label="Hasta kuyruğunu kapat">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <div class="queue-summary" id="queueSummary"></div>
+      <div class="queue-list" id="queueList"></div>
+    </div>
+    <div class="drawer-foot">
+      <span class="drawer-foot-note"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Demo poliklinik kuyruğu · 4 hasta</span>
+      <button type="button" class="btn btn-secondary" id="queueCloseBtn">Kapat</button>
+    </div>
+  </dialog>
+
+  <dialog id="roiDialog" class="modal-card roi-dialog" aria-labelledby="roiTitle">
+    <div class="modal-head">
+      <div>
+        <p class="drawer-kicker">Yönetici görünümü</p>
+        <h2 id="roiTitle">Hastane KPI / ROI Paneli</h2>
+        <p class="drawer-sub">Ön anamnezin hekim zamanına ve poliklinik kapasitesine tahmini katkısı.</p>
+      </div>
+      <button type="button" class="drawer-close" id="roiCloseX" aria-label="ROI panelini kapat">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="roi-inputs">
+        <label for="roiVisits">Günlük poliklinik muayenesi
+          <input id="roiVisits" type="number" min="1" max="5000" step="10" value="400" inputmode="numeric">
+        </label>
+        <label for="roiAdoption">Ön anamnez kullanım oranı (%)
+          <input id="roiAdoption" type="number" min="0" max="100" step="5" value="70" inputmode="numeric">
+        </label>
+        <label for="roiDays">Aylık iş günü
+          <input id="roiDays" type="number" min="1" max="31" step="1" value="22" inputmode="numeric">
+        </label>
+        <label for="roiExamMin">Ortalama muayene süresi (dk)
+          <input id="roiExamMin" type="number" min="5" max="60" step="1" value="15" inputmode="numeric">
+        </label>
+      </div>
+      <p class="roi-assumption"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Varsayım: yapılandırılmış ön anamnez başına <strong>~3,5 dk</strong> hekim zamanı tasarrufu.</span></p>
+      <div class="roi-results">
+        <div class="roi-kpi roi-kpi-primary">
+          <span>Aylık hekim zamanı tasarrufu</span>
+          <strong id="roiMonthlyHours">—</strong>
+          <small id="roiMonthlySub">—</small>
+        </div>
+        <div class="roi-kpi">
+          <span>Aylık ek muayene kapasitesi</span>
+          <strong id="roiExtraVisits">—</strong>
+          <small>serbest kalan süreyle</small>
+        </div>
+        <div class="roi-kpi">
+          <span>Günlük zaman tasarrufu</span>
+          <strong id="roiDailyHours">—</strong>
+          <small>tüm hekimler toplamı</small>
+        </div>
+        <div class="roi-kpi">
+          <span>Yıllık zaman tasarrufu</span>
+          <strong id="roiAnnualHours">—</strong>
+          <small>12 ay projeksiyonu</small>
+        </div>
+      </div>
+      <div class="roi-session" id="roiSession"></div>
+      <div class="roi-bar-row" aria-hidden="true">
+        <span>Aylık kazanım</span>
+        <div class="roi-bar"><i id="roiBarFill"></i></div>
+        <b id="roiBarLabel">—</b>
+      </div>
+      <p class="roi-formula" id="roiFormula"></p>
+      <p class="roi-disclaimer">Bu hesaplama demo varsayımlarına dayalı tahmini bir değer önerisidir; gerçek tasarruf klinik iş akışına göre ölçülmelidir.</p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" id="roiReset">Varsayılanlara dön</button>
+      <button type="button" class="btn btn-primary" id="roiCloseBtn">Kapat</button>
+    </div>
+  </dialog>
+
+  <dialog id="consentDialog" class="modal-card consent-dialog" aria-labelledby="consentTitle">
+    <div class="modal-head">
+      <div>
+        <p class="drawer-kicker">Hasta bilgilendirmesi</p>
+        <h2 id="consentTitle">KVKK Aydınlatma Metni</h2>
+        <p class="drawer-sub">Demo amaçlı sadeleştirilmiş bilgilendirme.</p>
+      </div>
+      <button type="button" class="drawer-close" id="consentCloseX" aria-label="KVKK metnini kapat">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="consent-body" id="consentBody"></div>
+      <p class="consent-version" id="consentVersionLabel"></p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-primary" id="consentCloseBtn">Kapat</button>
+    </div>
+  </dialog>
+
+  <dialog id="imageDialog" class="modal-card image-dialog" aria-labelledby="imageDialogTitle">
+    <div class="modal-head">
+      <div>
+        <p class="drawer-kicker">Hasta belgesi</p>
+        <h2 id="imageDialogTitle">Belge önizleme</h2>
+      </div>
+      <button type="button" class="drawer-close" id="imageCloseX" aria-label="Belge önizlemesini kapat">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="image-dialog-body">
+      <img id="imageDialogImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" id="imageCloseBtn">Kapat</button>
+    </div>
+  </dialog>
+
+  <dialog id="triageDialog" class="modal-card triage-dialog" aria-labelledby="triageTitle">
+    <div class="modal-head">
+      <div>
+        <p class="drawer-kicker">Karar destek kuralı</p>
+        <h2 id="triageTitle">Triyaj Nasıl Hesaplandı?</h2>
+        <p class="drawer-sub">Hasta beyanına dayalı önceliklendirme kuralı; tanı değildir.</p>
+      </div>
+      <button type="button" class="drawer-close" id="triageCloseX" aria-label="Triyaj açıklamasını kapat">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="triage-body" id="triageBody"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-primary" id="triageCloseBtn">Kapat</button>
+    </div>
+  </dialog>
+
+  <dialog id="diffDialog" class="modal-card diff-dialog" aria-labelledby="diffTitle">
+    <div class="modal-head">
+      <div>
+        <p class="drawer-kicker">Not değişiklik farkı</p>
+        <h2 id="diffTitle">İlk Not ↔ Güncel Not</h2>
+        <p class="drawer-sub">İlk yapılandırılmış ön anamnez ile hekimin düzenlediği son not arasındaki satır farkı.</p>
+      </div>
+      <button type="button" class="drawer-close" id="diffCloseX" aria-label="Fark penceresini kapat">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="diff-summary" id="diffSummary"></div>
+      <div class="diff-body" id="diffBody" role="region" aria-label="Satır bazlı not farkı" tabindex="0"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-primary" id="diffCloseBtn">Kapat</button>
+    </div>
+  </dialog>
+
+  <dialog id="compareAiDialog" class="modal-card compare-ai-dialog" aria-labelledby="compareAiTitle">
+    <div class="modal-head">
+      <div>
+        <p class="drawer-kicker">Doğrulama karşılaştırması</p>
+        <h2 id="compareAiTitle">Akıllı Kural Motoru ↔ LLM Taslağı</h2>
+        <p class="drawer-sub">Aynı hasta yanıtları için deterministik kural çıktısı ile doğrulama katmanlarından geçmiş LLM taslağı yan yana.</p>
+      </div>
+      <button type="button" class="drawer-close" id="compareAiCloseX" aria-label="Karşılaştırma penceresini kapat">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="compare-ai-body" id="compareAiBody"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-primary" id="compareAiCloseBtn">Kapat</button>
+    </div>
+  </dialog>
+
+  <input type="file" id="reportFileInput" accept="image/png,image/jpeg,image/webp,image/gif" capture="environment" hidden>
+
+  <div id="printReport" class="print-report" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">PreTriage bu etkileşimli demoyu çalıştırmak için JavaScript gerektirir.</div>
+  </noscript>
+</body>
+</html>

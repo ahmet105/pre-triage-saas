@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>PreTriage — Proje Raporu</title>
+<style>
+  @font-face { font-family: 'Manrope'; src: url('../public/fonts/manrope-latin.woff2') format('woff2'); font-weight: 400 800; font-style: normal; }
+  @font-face { font-family: 'Instrument Serif'; src: url('../public/fonts/instrument-serif-latin.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #263E54; font-family: 'Manrope', 'Segoe UI', Arial, sans-serif; }
+  h1, h2, h3, p { margin-top: 0; }
+  .sheet { position: relative; width: 210mm; height: 297mm; overflow: hidden; page-break-after: always; background: #fff; padding: 13mm 15mm 17mm; display: flex; flex-direction: column; }
+  .sheet:last-child { page-break-after: auto; }
+  .footer { position: absolute; left: 15mm; right: 15mm; bottom: 7mm; display: flex; justify-content: space-between; align-items: center; font-size: 9pt; font-weight: 600; color: #52687C; border-top: 1px solid #DCE5ED; padding-top: 2.6mm; }
+  .footer b { color: #0A5F56; font-weight: 800; }
+
+  /* Brand mark */
+  .brand { display: flex; align-items: center; gap: 2.8mm; }
+  .mark { width: 9mm; height: 9mm; border-radius: 2.6mm; background: #0A2238; display: grid; place-items: center; flex: none; }
+  .mark svg { width: 6.4mm; height: 6.4mm; }
+  .brand strong { display: block; font-size: 12.5pt; letter-spacing: -.02em; color: #0D2539; line-height: 1.05; }
+  .brand span { display: block; font-size: 9pt; font-weight: 700; color: #0A5F56; letter-spacing: .02em; }
+  .topline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6.5mm; padding-bottom: 3mm; border-bottom: 1px solid #DCE5ED; }
+  .section-tag { font-size: 9pt; font-weight: 800; letter-spacing: .03em; color: #0A5F56; background: #E4F5F1; border: 1px solid #C4E8E0; padding: 1.4mm 2.8mm; border-radius: 99px; white-space: nowrap; }
+
+  /* Typography */
+  h2.sec { display: flex; align-items: center; gap: 3mm; margin: 0 0 3.6mm; font-size: 20pt; line-height: 1.12; letter-spacing: -.035em; color: #0D2539; font-weight: 800; }
+  h2.sec .secno { flex: none; display: inline-grid; place-items: center; min-width: 10mm; height: 7mm; padding: 0 2.4mm; border-radius: 99px; background: #0A2238; color: #7DEBD9; font-size: 10pt; font-weight: 800; letter-spacing: .02em; }
+  h2.sec small { font-size: 9.6pt; font-weight: 600; color: #52687C; letter-spacing: 0; margin-left: auto; }
+  h3 { margin: 0 0 1.8mm; font-size: 10.8pt; line-height: 1.25; letter-spacing: -.015em; color: #0D2539; font-weight: 800; }
+  p { margin: 0 0 2.6mm; font-size: 9.7pt; line-height: 1.55; color: #2C4359; }
+  p:last-child { margin-bottom: 0; }
+  p b, li b, td b { color: #12293D; font-weight: 800; }
+  .lead { font-size: 10.4pt; line-height: 1.52; color: #243C52; }
+  .muted { color: #52687C; }
+  .small { font-size: 9pt; line-height: 1.45; color: #52687C; }
+
+  /* Layout helpers */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .two.wide-left { grid-template-columns: 1.16fr .84fr; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.2mm; }
+  .stack { display: flex; flex-direction: column; gap: 3.4mm; }
+  .card { padding: 4.2mm 4.6mm; border-radius: 3.8mm; border: 1px solid #DFE7EE; background: #fff; }
+  .card.tint { background: #F7FAFC; }
+  .card.teal { background: linear-gradient(135deg, #EAF8F5, #F7FCFB); border-color: #BFE6DE; }
+  .card.navy { background: radial-gradient(120% 130% at 100% 0%, #123A56, #0A2238); border-color: #0A2238; color: #EAF5F8; }
+  .card.navy h3 { color: #F7FBFC; }
+  .card.navy p, .card.navy li { color: #D3E4EC; }
+  .card.navy b { color: #8FF0E2; }
+  .card.warm { background: #FFF8EC; border-color: #F0D9B5; }
+  .card.warm h3 { color: #6B4616; }
+  .card.warm p { color: #5E3E14; }
+
+  .label { font-size: 9pt; font-weight: 800; letter-spacing: .05em; color: #0A5F56; }
+  .navy .label { color: #8FF0E2; }
+
+  ul.clean { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 1.5mm; }
+  ul.clean li { position: relative; padding-left: 4.6mm; font-size: 9.4pt; line-height: 1.48; color: #2C4359; }
+  ul.clean li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 1.9mm; height: 1.9mm; border-radius: 50%; background: #0E9484; }
+  ul.clean.dash li::before { border-radius: 1px; height: 1.4mm; top: 2.1mm; background: #7A93A8; }
+  .card.navy ul.clean li::before { background: #5FE3C8; }
+
+  /* Cover */
+  .sheet.cover { padding: 0; background: radial-gradient(110% 90% at 88% 4%, #164766 0%, #0B2841 48%, #06192A 100%); color: #fff; display: flex; flex-direction: column; }
+  .cover-inner { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%; padding: 17mm 17mm 0; }
+  .cover-ecg { position: absolute; left: 0; right: 0; top: 74mm; width: 100%; height: 34mm; opacity: .22; z-index: 1; }
+  .cover-glow { position: absolute; right: -34mm; top: -40mm; width: 126mm; height: 126mm; border-radius: 50%; background: radial-gradient(circle, rgba(47,200,178,.34), transparent 66%); z-index: 0; }
+  .cover-top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
+  .cover-top .brand .mark { background: #0F9D8A; }
+  .cover-top .brand strong { color: #fff; }
+  .cover-top .brand span { color: #A9D3E0; }
+  .cover-badge { padding: 1.6mm 3.2mm; border-radius: 99px; border: 1px solid rgba(125,235,217,.36); background: rgba(255,255,255,.07); color: #D8F5F1; font-size: 9pt; font-weight: 800; letter-spacing: .02em; white-space: nowrap; }
+  .cover-body { position: relative; z-index: 2; margin-top: 15mm; max-width: 174mm; }
+  .cover-title { margin: 0 0 2mm; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 58pt; line-height: .95; letter-spacing: -.01em; color: #F7FBFC; }
+  .cover-sub { margin: 0 0 4.6mm; font-size: 19pt; line-height: 1.18; font-weight: 800; letter-spacing: -.03em; color: #B9F7EC; }
+  .cover-lead { margin: 0 0 4.2mm; max-width: 162mm; font-size: 10.4pt; line-height: 1.56; color: #D1E4EC; }
+  .cover-lead b { color: #fff; font-weight: 800; }
+  .cover-pills { display: flex; flex-wrap: wrap; gap: 1.8mm; margin-bottom: 4.6mm; }
+  .cover-pills span { padding: 1.4mm 2.8mm; border-radius: 99px; border: 1px solid rgba(125,235,217,.32); background: rgba(255,255,255,.07); font-size: 9pt; font-weight: 700; color: #D8F5F1; }
+  .cover-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4mm; margin-bottom: 4.6mm; }
+  .cover-stat { padding: 2.8mm 2.6mm; border-radius: 3.2mm; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.065); }
+  .cover-stat strong { display: block; font-size: 17pt; line-height: 1.05; font-weight: 800; letter-spacing: -.03em; color: #8FF0E2; }
+  .cover-stat span { display: block; margin-top: 1mm; font-size: 9pt; line-height: 1.3; font-weight: 650; color: #C9DEE8; }
+  .cover-meta { display: flex; flex-wrap: wrap; gap: 2mm 6mm; font-size: 9pt; font-weight: 650; color: #A9C8D7; margin-bottom: 4.6mm; }
+  .cover-meta b { color: #EAF5F8; font-weight: 800; }
+  .cover-shot { margin-top: auto; position: relative; z-index: 2; height: 98mm; border-radius: 5mm 5mm 0 0; overflow: hidden; border: 1px solid rgba(255,255,255,.22); border-bottom: 0; background: #fff; box-shadow: 0 -12mm 34mm -12mm rgba(0,0,0,.55); }
+  .cover-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .cover-shot-label { position: absolute; left: 4mm; bottom: 4mm; padding: 1.3mm 2.6mm; border-radius: 99px; background: rgba(7,25,42,.82); color: #D8F5F1; font-size: 9pt; font-weight: 700; }
+
+  /* Quote */
+  .quote { padding: 4mm 4.8mm; border-radius: 3.8mm; border: 1px solid #BFE6DE; background: linear-gradient(135deg, #EAF8F5, #F6FCFB); }
+  .quote p { margin: 1.4mm 0 0; font-size: 11.2pt; line-height: 1.38; font-weight: 700; letter-spacing: -.018em; color: #0B3B4F; }
+
+  /* Künye grid */
+  .kunye { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm 4mm; margin: 0; }
+  .kunye div { padding: 2.6mm 3.2mm; border-radius: 2.8mm; border: 1px solid #E1E9F0; background: #F8FAFC; }
+  .kunye dt { font-size: 9pt; font-weight: 800; letter-spacing: .035em; color: #0A5F56; margin-bottom: .8mm; }
+  .kunye dd { margin: 0; font-size: 9.4pt; line-height: 1.42; font-weight: 650; color: #17324A; }
+  .kunye .wide { grid-column: 1 / -1; }
+
+  /* Steps */
+  .step-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.8mm; }
+  .step { position: relative; padding: 3.1mm 3.8mm 2.9mm 12mm; border-radius: 3.4mm; border: 1px solid #DFE7EE; background: #fff; }
+  .step .num { position: absolute; left: 3.4mm; top: 3.2mm; width: 6.2mm; height: 6.2mm; border-radius: 50%; display: grid; place-items: center; background: #0B2B45; color: #fff; font-size: 9pt; font-weight: 800; }
+  .step.hot { border-color: #EDB4A4; background: #FFF9F6; }
+  .step.hot .num { background: #C63C27; }
+  .step h3 { margin: 0 0 1mm; font-size: 10pt; line-height: 1.24; }
+  .step p { margin: 0; font-size: 9pt; line-height: 1.42; }
+  .step .meta { display: block; margin-top: 1.2mm; padding-top: 1.1mm; border-top: 1px dashed #D5E0E9; font-size: 9pt; font-weight: 700; color: #0A5F56; }
+
+  /* Feature cards */
+  .feature-card { padding: 3.2mm 3.9mm 3.1mm; border-radius: 3.6mm; border: 1px solid #DFE7EE; background: #fff; }
+  .feature-card .head { display: flex; align-items: center; gap: 2.2mm; margin-bottom: 1.5mm; }
+  .feature-card .dot { width: 3mm; height: 3mm; border-radius: 1mm; background: #0E9484; flex: none; }
+  .feature-card h3 { margin: 0; font-size: 10.4pt; }
+  .feature-card ul.clean { gap: 1.15mm; }
+  .feature-card ul.clean li { font-size: 9pt; line-height: 1.38; padding-left: 4.1mm; margin-bottom: 0; }
+  .feature-card ul.clean li::before { top: 1.6mm; width: 1.6mm; height: 1.6mm; }
+  .stat-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.4mm; }
+  .stat { padding: 2.6mm 2mm; border-radius: 3mm; border: 1px solid #DFE7EE; background: #F8FAFC; text-align: center; }
+  .stat strong { display: block; font-size: 15pt; line-height: 1.05; font-weight: 800; letter-spacing: -.03em; color: #0A5F56; }
+  .stat span { display: block; margin-top: .8mm; font-size: 9pt; font-weight: 700; color: #52687C; }
+
+  /* Architecture */
+  .arch { display: grid; grid-template-columns: 1fr 9mm 1fr 9mm 1fr; align-items: stretch; gap: 0; }
+  .arch-box { padding: 3mm 3.2mm; border-radius: 3.2mm; border: 1px solid #DFE7EE; background: #F8FAFC; }
+  .arch-box h3 { font-size: 9.8pt; margin-bottom: 1.2mm; }
+  .arch-box p { font-size: 9pt; line-height: 1.42; margin: 0; }
+  .arch-box.mid { background: #0B2B45; border-color: #0B2B45; color: #EAF5F8; }
+  .arch-box.mid h3 { color: #fff; }
+  .arch-box.mid p { color: #CFE2EB; }
+  .arch-box.mid b { color: #8FF0E2; }
+  .arch-box.edge { background: #F0FAF7; border-color: #BFE6DE; }
+  .arch-arrow { display: grid; place-items: center; color: #0A5F56; font-size: 13pt; font-weight: 800; }
+  .arch-caption { margin-top: 1.6mm; font-size: 9pt; color: #52687C; }
+  .layers { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 4.5mm; margin: 0; padding: 0; list-style: none; counter-reset: layer; }
+  .layers li { position: relative; padding-left: 7mm; font-size: 9.2pt; line-height: 1.42; color: #2C4359; counter-increment: layer; }
+  .layers li::before { content: counter(layer); position: absolute; left: 0; top: .1mm; width: 4.8mm; height: 4.8mm; border-radius: 50%; background: #E4F5F1; color: #0A5F56; display: grid; place-items: center; font-size: 9pt; font-weight: 800; }
+
+  /* Figure */
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; border-radius: 3.4mm; border: 1px solid #D7E2EA; }
+  figcaption { margin-top: 1.8mm; font-size: 9pt; line-height: 1.4; color: #52687C; }
+  figcaption b { color: #17324A; }
+
+  /* Tables */
+  table.tbl { width: 100%; border-collapse: collapse; }
+  table.tbl th { text-align: left; padding: 2mm 2.4mm; background: #0B2B45; color: #fff; font-size: 9.2pt; font-weight: 800; letter-spacing: .015em; }
+  table.tbl th:first-child { border-radius: 2.4mm 0 0 0; }
+  table.tbl th:last-child { border-radius: 0 2.4mm 0 0; }
+  table.tbl td { padding: 1.9mm 2.4mm; vertical-align: top; font-size: 9.2pt; line-height: 1.4; color: #2C4359; border-bottom: 1px solid #E4EBF1; }
+  table.tbl tr:nth-child(even) td { background: #F7FAFC; }
+  table.tbl td:first-child { font-weight: 800; color: #17324A; }
+  table.tbl td.ok { white-space: nowrap; font-weight: 800; color: #0A5F56; }
+
+  /* References */
+  ol.refs { margin: 0; padding-left: 5.4mm; display: flex; flex-direction: column; gap: 1.5mm; }
+  ol.refs li { font-size: 9pt; line-height: 1.42; color: #2C4359; padding-left: .6mm; }
+  ol.refs li b { color: #17324A; }
+  ol.refs code { font-family: ui-monospace, Consolas, 'Courier New', monospace; font-size: 9pt; color: #0A5F56; font-weight: 700; }
+
+  /* Closing */
+  .closing { padding: 4.6mm 5mm; border-radius: 3.8mm; background: linear-gradient(135deg, #0A2B44, #0D3D58); color: #fff; }
+  .closing .label { color: #7DEBD9; margin-bottom: 1.6mm; }
+  .closing p { margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 16.5pt; line-height: 1.38; color: #F7FBFC; }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 · COVER ================= -->
+<section class="sheet cover">
+  <div class="cover-glow" aria-hidden="true"></div>
+  <svg class="cover-ecg" viewBox="0 0 760 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 H120 L132 70 L142 54 L152 88 L164 18 L178 110 L190 62 L204 70 H430 L442 70 L452 52 L464 90 L476 16 L490 112 L502 60 L516 70 H760" fill="none" stroke="#5FE3C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="cover-inner">
+    <div class="cover-top">
+      <div class="brand">
+        <span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 17h5l2.3-5.8 4.2 11.6 2.6-5.8h6.9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><strong>PreTriage</strong><span>Klinik Ön Anamnez</span></div>
+      </div>
+      <span class="cover-badge">Proje Raporu · v3.0</span>
+    </div>
+
+    <div class="cover-body">
+      <h1 class="cover-title">PreTriage</h1>
+      <p class="cover-sub">Akıllı Ön Triyaj ve Ön Anamnez SaaS</p>
+      <p class="cover-lead">Özel hastane polikliniklerinde hasta, muayene odasına girmeden önce <b>yaklaşık 30 saniyede</b> bilgi veriyor; hekimin ekranına <b>tanı içermeyen, önceliklendirilmiş ve kaynağına kadar izlenebilir</b> Türkçe bir ön anamnez notu düşüyor. Hibrit yapay zekâ çökse bile sistem deterministik kural motoruyla çalışmaya devam ediyor.</p>
+      <div class="cover-pills">
+        <span>Bölünmüş ekran · canlı demo</span>
+        <span>7 adımlık hasta formu</span>
+        <span>Hibrit LLM + kural motoru</span>
+        <span>TR / EN / AR</span>
+        <span>FHIR R4</span>
+        <span>Tek komut · bağımlılık yok</span>
+      </div>
+      <div class="cover-stats">
+        <div class="cover-stat"><strong>37</strong><span>çalışan özellik</span></div>
+        <div class="cover-stat"><strong>4</strong><span>klinik branş</span></div>
+        <div class="cover-stat"><strong>54/54</strong><span>birim ve entegrasyon testi</span></div>
+        <div class="cover-stat"><strong>15</strong><span>ekranda 0 erişilebilirlik ihlali</span></div>
+      </div>
+      <div class="cover-meta">
+        <span><b>Hazırlayanlar:</b> Ahmet · Öymen · Taha</span>
+        <span><b>Tarih:</b> 19 Aralık 2026</span>
+        <span><b>Çalıştırma:</b> node server.js → localhost:3000</span>
+      </div>
+    </div>
+
+    <div class="cover-shot">
+      <img src="assets/app-red-1440.png" alt="PreTriage bölünmüş ekran: solda mobil hasta formu, sağda HBYS doktor ekranı">
+      <span class="cover-shot-label">Canlı uygulamadan ekran görüntüsü · Kırmızı bayraklı demo vakası</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 2 · ÖNSÖZ + KÜNYE ================= -->
+<section class="sheet">
+  <div class="topline">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 17h5l2.3-5.8 4.2 11.6 2.6-5.8h6.9" fill="none" stroke="#5FE3C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div><strong>PreTriage</strong><span>Akıllı Ön Triyaj ve Ön Anamnez</span></div>
+    </div>
+    <span class="section-tag">01 · Önsöz ve Proje Künyesi</span>
+  </div>
+
+  <h2 class="sec"><span class="secno">01</span> Önsöz</h2>
+  <p class="lead">PreTriage, özel hastane polikliniklerinde hastanın muayene odasına girmeden önce verdiği bilgileri hekimin kullanabileceği güvenli, yapılandırılmış ve önceliklendirilmiş bir ön anamnez notuna dönüştüren bir hackathon prototipidir. Amacımız yalnızca “çalışan bir ekran” değil; gerçek poliklinik akışına oturabilecek, sınırlarını bilen ve yapay zekâ devre dışı kaldığında bile çalışmaya devam eden bir sistem ortaya koymaktı.</p>
+  <p>Poliklinikte ilk dakikalar değerlidir: hasta şikayetini yeniden anlatır, notlar farklı yerlere dağılır, yabancı dilde iletişim zorlaşır ve yoğunlukta kırmızı bayraklar gözden kaçabilir. PreTriage üç soruna birlikte yanıt verir: <b>(1)</b> hastanın yaklaşık 30 saniyede doldurabileceği çok dilli form, <b>(2)</b> tanı koymayan, ilaç önermeyen ve veri uydurmayan hibrit yapılandırma, <b>(3)</b> hekim onayına kadar taslak kalan, onaylandığında kilitlenen HBYS notu.</p>
+  <p>Proje tek komutla (<b>node server.js</b>) çalışır; harici veritabanı, kimlik doğrulama, npm bağımlılığı veya derleme adımı yoktur. Fikirden demo gününe kadar araştırma, geliştirme, test ve dokümantasyon adımlarıyla yinelemeli olarak geliştirildi; her sürümde yeni özellikler eklenirken önceki davranışlar testlerle korundu.</p>
+
+  <div class="quote" style="margin: 1mm 0 5.5mm;">
+    <span class="label">PROJENİN ÜÇ DEĞİŞMEZİ</span>
+    <p>“Tanı koymaz, ilaç önermez, veri uydurmaz; hekim onayı olmadan kilitlenmez.”</p>
+  </div>
+
+  <h2 class="sec" style="margin-bottom: 3mm;"><span class="secno">02</span> Proje Künyesi</h2>
+  <dl class="kunye">
+    <div class="wide">
+      <dt>PROJE ADI</dt>
+      <dd>PreTriage — Akıllı Ön Triyaj ve Ön Anamnez SaaS (özel hastane poliklinikleri için bölünmüş ekranlı prototip)</dd>
+    </div>
+    <div>
+      <dt>KULLANILAN TEKNOLOJİLER</dt>
+      <dd>Node.js 18+ bağımlılıksız HTTP sunucusu · HTML/CSS · vanilla JavaScript (UMD ortak çekirdek) · Google Gemini API (opsiyonel, sunucu tarafı) · FHIR R4 · Playwright + axe-core (test)</dd>
+    </div>
+    <div>
+      <dt>KULLANILAN YAPILAR</dt>
+      <dd>Bölünmüş ekran (mobil hasta formu + HBYS) · 4 branşlı dinamik form motoru · 7 adımlı görüşme · kural motoru · LLM doğrulama katmanları · triyaj · SOAP · FHIR Bundle</dd>
+    </div>
+    <div>
+      <dt>BRANŞLAR VE DİLLER</dt>
+      <dd>Kardiyoloji · Ortopedi · KBB · Dahiliye<br>Hasta formu: Türkçe, English, العربية (RTL) · Doktor ekranı her zaman Türkçe</dd>
+    </div>
+    <div>
+      <dt>ÇALIŞTIRMA</dt>
+      <dd><b>node server.js</b> → http://localhost:3000<br>Tek komut · internet zorunlu değil · anahtar yoksa kural motoru</dd>
+    </div>
+    <div>
+      <dt>EKİP</dt>
+      <dd>Ahmet — kod geliştirme · Öymen — araştırma ve yeni özellik listesi · Taha — rapor, metin ve PDF üretimi</dd>
+    </div>
+    <div>
+      <dt>SÜRÜM VE TARİH</dt>
+      <dd>v3.0 · 19 Aralık 2026</dd>
+    </div>
+  </dl>
+
+  <div class="footer"><span><b>PreTriage</b> · Proje Raporu · v3.0</span><span>Sayfa 2 / 9</span></div>
+</section>
+
+<!-- ================= PAGE 3 · NEDEN + ÇALIŞMA SÜRECİ ================= -->
+<section class="sheet">
+  <div class="topline">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 17h5l2.3-5.8 4.2 11.6 2.6-5.8h6.9" fill="none" stroke="#5FE3C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div><strong>PreTriage</strong><span>Akıllı Ön Triyaj ve Ön Anamnez</span></div>
+    </div>
+    <span class="section-tag">03 · Gerekçe ve Çalışma Süreci</span>
+  </div>
+
+  <h2 class="sec"><span class="secno">03</span> Neden bu projeyi seçtik?</h2>
+  <p class="lead">Proje konusunu belirlerken hem gerçek bir hastane problemini çözmek hem de yapay zekâyı klinik güvenlik sınırları içinde kullanmayı göstermek istedik. PreTriage, “yapay zekâ hekimin yerine karar verir” fikrinin tam karşıtı bir yaklaşımı savunur: <b>yapay zekâ yalnızca yapılandırır ve hızlandırır; karar hekimindir.</b></p>
+  <div class="two" style="margin-bottom: 4.6mm;">
+    <div class="card tint">
+      <h3>Problem: üç ayrı sürtünme noktası</h3>
+      <ul class="clean">
+        <li><b>Zaman:</b> Hekimin ilk dakikaları anamnezi tekrar dinlemek ve dağınık notları düzenlemekle geçiyor.</li>
+        <li><b>Dil ve erişim:</b> Türkçe bilmeyen, işitme/görme desteğine ihtiyaç duyan veya refakatçiyle gelen hastada bilgi eksik kalıyor.</li>
+        <li><b>Güvenlik:</b> Kırmızı bayraklar, alerjiler ve ilaç–şikayet etkileşimleri yoğun poliklinikte gözden kaçabiliyor.</li>
+      </ul>
+    </div>
+    <div class="card teal">
+      <h3>Çözüm: hekimin önüne hazır gelen not</h3>
+      <ul class="clean">
+        <li><b>Hasta tarafı:</b> Telefon çerçevesinde 7 adımlık, sesli ve görsel destekli, üç dilli form.</li>
+        <li><b>HBYS tarafı:</b> Triyaj rozeti, klinik bayraklar, dört bölümlü düzenlenebilir not, SOAP, fark, karşılaştırma, PDF ve FHIR.</li>
+        <li><b>Güvenlik ağı:</b> LLM taslağı yedi doğrulama katmanından geçer; en küçük hatada deterministik kural motoru devralır.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec"><span class="secno">04</span> Çalışma süreci ve görev dağılımı</h2>
+  <p>Çalışma tek seferlik bir “büyük yazım” yerine kısa ve doğrulanabilir döngülerle ilerledi: <b>ihtiyacı netleştir → en küçük çalışan dilimi üret → tarayıcıda gerçek ekranla doğrula → testle kilitle → sonraki özelliğe geç.</b> Her yeni özellik eklenmeden önce mevcut testler çalıştırıldı; ekran görüntüleriyle 1366×768, 1440×900, 1920×1080 ve mobil düzenler kontrol edildi.</p>
+  <div class="three" style="margin-bottom: 4.2mm;">
+    <div class="card">
+      <h3>1 · Araştırma ve kaynak analizi</h3>
+      <p class="small">Infermedica, Scribeberry, Phreesia, Clearstep, OpenMRS/Bahmni, Smart Forms ve yerli HBYS örnekleri incelendi. MTSamples, Synthea ve MIMIC-IV-ED Demo veri setleri senaryo ve not yapısı için referans alındı.</p>
+    </div>
+    <div class="card">
+      <h3>2 · Tasarım ve geliştirme</h3>
+      <p class="small">Klinik akış, branş soruları, kural motoru, doğrulama katmanları, erişilebilir arayüz ve sunucu önce çekirdek (v1), ardından iki büyük özellik turu (v2 ve v3) olarak geliştirildi.</p>
+    </div>
+    <div class="card">
+      <h3>3 · Test ve dokümantasyon</h3>
+      <p class="small">Node test çalıştırıcısıyla birim/entegrasyon testleri, Playwright ile uçtan uca senaryolar, axe-core ile WCAG taraması, Chrome ile gerçek PDF çıktıları ve sunum rehberleri üretildi.</p>
+    </div>
+  </div>
+  <div class="card navy" style="padding: 3.8mm 4.4mm;">
+    <h3>Ekip ve görev dağılımı</h3>
+    <div class="three" style="gap: 2.6mm;">
+      <div>
+        <p class="label" style="color: #8FF0E2; margin-bottom: 1mm;">AHMET · KOD GELİŞTİRME</p>
+        <p class="small" style="color: #D3E4EC; margin: 0;">Uygulamanın kodunu yazdı: bölünmüş ekran, 7 adımlı form, kural motoru, hibrit AI doğrulama katmanları, sunucu ve testler.</p>
+      </div>
+      <div>
+        <p class="label" style="color: #8FF0E2; margin-bottom: 1mm;">ÖYMEN · ARAŞTIRMA VE PLANLAMA</p>
+        <p class="small" style="color: #D3E4EC; margin: 0;">Kaynak ve rakip araştırmasını yaptı; eklenebilecek yeni özellikleri listeledi ve geliştirme sürecine destek verdi.</p>
+      </div>
+      <div>
+        <p class="label" style="color: #8FF0E2; margin-bottom: 1mm;">TAHA · RAPOR VE PDF</p>
+        <p class="small" style="color: #D3E4EC; margin: 0;">Raporları, sunum metinlerini ve dokümantasyon yazılarını yazdı; PDF'leri ve görsel düzenlemeleri oluşturdu.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span><b>PreTriage</b> · Proje Raporu · v3.0</span><span>Sayfa 3 / 9</span></div>
+</section>
+
+<!-- ================= PAGE 4 · PROJE BASAMAKLARI ================= -->
+<section class="sheet">
+  <div class="topline">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 17h5l2.3-5.8 4.2 11.6 2.6-5.8h6.9" fill="none" stroke="#5FE3C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div><strong>PreTriage</strong><span>Akıllı Ön Triyaj ve Ön Anamnez</span></div>
+    </div>
+    <span class="section-tag">05 · Proje Basamakları</span>
+  </div>
+
+  <h2 class="sec"><span class="secno">05</span> Proje basamakları ve yaşadıklarımız</h2>
+  <p class="lead">Projeyi geliştirirken adım adım şu yolu izledik. Her adım, bir sonrakinin zeminini hazırladı; karşılaştığımız her teknik engel demoya yeni bir özellik ya da test olarak geri döndü.</p>
+
+  <div class="step-grid">
+    <div class="step">
+      <span class="num">1</span>
+      <h3>Problemi ve sınırları tanımlama</h3>
+      <p>Önce neyin <b>yapılmayacağını</b> yazdık: tanı yok, olası hastalık yok, ilaç/tedavi önerisi yok, uydurma bilgi yok. Tek komutla çalışan, harici veritabanı ve derleme gerektirmeyen bir mimari seçtik.</p>
+      <span class="meta">Çıktı: ürün brief'i ve değişmez klinik güvenlik kuralları</span>
+    </div>
+    <div class="step">
+      <span class="num">2</span>
+      <h3>Bölünmüş ekran ve 7 adımlı hasta formu</h3>
+      <p>Solda telefon çerçevesinde çok dilli form; sağda HBYS çalışma alanı. Şikayet, süre, şiddet, kırmızı bayrak, ek bilgiler, tıbbi geçmiş ve serbest not adımlarını; sesle yazma, belge yükleme, vücut haritası ve KVKK onayıyla tamamladık.</p>
+      <span class="meta">Çıktı: uçtan uca çalışan ilk demo (v1)</span>
+    </div>
+    <div class="step">
+      <span class="num">3</span>
+      <h3>Deterministik kural motoru ve triyaj</h3>
+      <p>Dört branş için kendi şikayetleri, kırmızı bayrakları ve başlıkları olan bir form motoru; kırmızı/sarı/yeşil triyaj puanı; alerji, antikoagülan ve ilaç–şikayet bayrakları; 16 varyantlı adaptif soru ve hedefe yönelik takip soruları yazdık.</p>
+      <span class="meta">Çıktı: LLM olmadan da eksiksiz çalışan çekirdek</span>
+    </div>
+    <div class="step hot">
+      <span class="num">4</span>
+      <h3>Hibrit AI ve yedi doğrulama katmanı</h3>
+      <p>LLM'e yalnızca yapılandırma görevi verdik. Türkçe sistem istemi, dört anahtarlı JSON biçimi, Türkçe + İngilizce tanı/tedavi dili filtresi, birebir sadakat, seçilmeyen seçenek yasağı ve yeni kelime yasağı ekledik; en küçük hatada kural motoruna düşen otomatik yedek kurduk.</p>
+      <span class="meta">Çıktı: güvenli hibrit yapılandırma + Türkçe yedek gerekçesi</span>
+    </div>
+    <div class="step">
+      <span class="num">5</span>
+      <h3>Veri setleri ve gerçekçi demo vakaları</h3>
+      <p>MTSamples (4.999 not), Synthea (112 sentetik hasta) ve MIMIC-IV-ED Demo v2.2 (222 triyaj satırı) indirildi. Ham veri uygulamaya kopyalanmadan; not yapısı, ilaç örüntüleri ve triyaj etiketleri beş demo vakasına ilham verdi.</p>
+      <span class="meta">Çıktı: kaynağı belgeli senaryolar ve datasets/README.md</span>
+    </div>
+    <div class="step">
+      <span class="num">6</span>
+      <h3>İlk 15 özellik ve standart çıktılar (v2)</h3>
+      <p>Triyaj skoru, ilaç–alerji etkileşimi, SOAP, takip soruları, bekleme odası, sesle anlatım, TR/EN/AR, vücut haritası, rapor fotoğrafı, WhatsApp bildirimi, branş değiştirici, ROI paneli, KVKK onayı, yeni hasta sesi ve taslak/nihai PDF eklendi. Ardından FHIR R4, denetim izi, kopyalama, triyaj açıklaması ve 112 yönlendirmesi geldi.</p>
+      <span class="meta">Çıktı: 22 özellikli, test edilmiş sürüm</span>
+    </div>
+    <div class="step">
+      <span class="num">7</span>
+      <h3>İkinci 15 özellik, Google Gemini ve sade arayüz (v3)</h3>
+      <p>Alerji Var/Yok/Emin değilim kapısı, reaksiyon/şiddet, çapraz reaktivite, koşullu hamilelik ve erişilebilirlik, son tetkikler, zaman çizelgesi, not farkı, kırmızı bayrak protokol listesi, önceki ziyaret karşılaştırması, eksik veri uyarısı, öncelikli kuyruk, FHIR şema doğrulama, KVKK sürüm kaydı ve Kural ↔ LLM karşılaştırması eklendi. Üst çubuktaki AI kontrolleri kaldırıldı; Google anahtarı yalnızca sunucu tarafında okunur hale getirildi.</p>
+      <span class="meta">Çıktı: 37 özellikli v3.0 ve bu rapor</span>
+    </div>
+    <div class="step hot">
+      <span class="num">8</span>
+      <h3>Test, erişilebilirlik ve dokümantasyon</h3>
+      <p>Her sürümde ekran görüntüleriyle düzen, klavye ve odak kontrolleri yapıldı; axe-core ihlalleri sıfıra indirildi. 54 birim/entegrasyon testi, 79 Playwright kontrolü, gerçek PDF çıktıları ve sunum rehberleri üretildi. Karşılaştığımız başlıca zorluklar; 1366×768'de katlanma çizgisi, bayrak yoğunluğu ve yarış koşullarıydı.</p>
+      <span class="meta">Çıktı: yine üretilebilir testler ve belgelenmiş sınırlar</span>
+    </div>
+  </div>
+
+  <div class="footer"><span><b>PreTriage</b> · Proje Raporu · v3.0</span><span>Sayfa 4 / 9</span></div>
+</section>
+
+<!-- ================= PAGE 5 · ÖZELLİKLER ================= -->
+<section class="sheet">
+  <div class="topline">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 17h5l2.3-5.8 4.2 11.6 2.6-5.8h6.9" fill="none" stroke="#5FE3C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div><strong>PreTriage</strong><span>Akıllı Ön Triyaj ve Ön Anamnez</span></div>
+    </div>
+    <span class="section-tag">06 · Özellikler</span>
+  </div>
+
+  <h2 class="sec"><span class="secno">06</span> Özellikler</h2>
+  <p class="lead" style="margin-bottom: 2.8mm;">PreTriage'ın 37 özelliği dört katmanda organize edilir: hastanın kısa ve erişilebilir deneyimi, hekimin güvenli karar desteği, HBYS iş akışı ve yönetici görünümü. Tüm özellikler tek bir bağımlılıksız Node.js süreciyle, tarayıcı belleğinde çalışır.</p>
+
+  <div class="stat-row" style="margin-bottom: 3mm;">
+    <div class="stat"><strong>37</strong><span>özellik</span></div>
+    <div class="stat"><strong>4</strong><span>branş</span></div>
+    <div class="stat"><strong>3</strong><span>dil + RTL</span></div>
+    <div class="stat"><strong>7</strong><span>adımlı form</span></div>
+    <div class="stat"><strong>16</strong><span>adaptif soru</span></div>
+  </div>
+
+  <div class="two" style="gap: 3.2mm; margin-bottom: 3.2mm;">
+    <div class="feature-card">
+      <div class="head"><span class="dot"></span><h3>Hasta deneyimi</h3></div>
+      <ul class="clean">
+        <li><b>7 adımlı form:</b> şikayet, süre, şiddet, kırmızı bayrak, ek bilgiler, geçmiş, not.</li>
+        <li><b>TR / EN / AR:</b> üç dil + Arapça RTL; doktor notu daima Türkçe.</li>
+        <li><b>Sesle anlatım:</b> Web Speech API ile nota canlı dikte.</li>
+        <li><b>Belge yükleme:</b> en fazla 2 rapor fotoğrafı; tarayıcıda 1200 px'e küçültme.</li>
+        <li><b>Vücut haritası:</b> 11 bölgeli, klavye ve dokunmaya uygun SVG siluet.</li>
+        <li><b>WhatsApp bildirimi:</b> form öncesi randevu davet kartı.</li>
+        <li><b>KVKK onayı:</b> kutu işaretlenmeden gönderim yok; metin sürümü ve zaman kaydı.</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="head"><span class="dot"></span><h3>Klinik karar desteği</h3></div>
+      <ul class="clean">
+        <li><b>Triyaj skoru:</b> Kırmızı 85–100, Sarı 55–80, Yeşil 20–45; rozete tıklayınca kural açılır.</li>
+        <li><b>Alerji kapısı:</b> Var / Yok / Emin değilim; “Emin değilim” doğrulanmamış bayrağı üretir.</li>
+        <li><b>Reaksiyon ve şiddet:</b> anafilaksi, ürtiker/döküntü, mide bulantısı; hafif/orta/şiddetli; FHIR DetectedIssue'a işlenir.</li>
+        <li><b>Çapraz reaktivite:</b> penisilin/beta-laktam ve NSAİİ için hekim hatırlatması.</li>
+        <li><b>İlaç–şikayet etkileşimi:</b> kan sulandırıcı, diyabet ve tansiyon ilaçları + uyarı semptomları.</li>
+        <li><b>Koşullu sorular:</b> hamilelik/emzirme (3 branş, 18–55 yaş); erişilebilirlik/refakatçi (Kardiyoloji, KBB).</li>
+        <li><b>Zaman çizelgesi ve tetkikler:</b> ani/yavaş başlangıç, kesintisiz/dalgalı seyir; son 6 ay EKG, EKO, görüntüleme, tahlil.</li>
+        <li><b>Önceki ziyaret ve eksik veri:</b> ağrı, TA, nabız, SpO₂ farkları; onayı engellemeyen eksik veri uyarısı.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="two" style="gap: 3.2mm;">
+    <div class="feature-card">
+      <div class="head"><span class="dot" style="background:#0A2238;"></span><h3>Hekim ve HBYS iş akışı</h3></div>
+      <ul class="clean">
+        <li><b>Dört bölümlü not:</b> ana şikayet, öykü, tıbbi geçmiş, uyarı semptomları; düzenlenebilir.</li>
+        <li><b>SOAP ve fark:</b> tek tıkla S/O/A/P; ilk not ile son not arasında satır farkı.</li>
+        <li><b>Kural ↔ LLM:</b> LLM modunda deterministik çıktı ile doğrulanmış taslak yan yana.</li>
+        <li><b>Kırmızı bayrak protokol listesi:</b> branşa özel 3 adımlı onaylanabilir kontrol listesi.</li>
+        <li><b>Onay ve kilit:</b> not salt okunur olur; imza zamanı ve denetim izi kaydedilir.</li>
+        <li><b>PDF / Yazdır:</b> onay öncesi “TASLAK”, onay sonrası imzalı A4 rapor.</li>
+        <li><b>FHIR R4:</b> Patient, QuestionnaireResponse, LOINC Observation, DetectedIssue; 7/7 şema rozeti.</li>
+        <li><b>Özgün yanıtlar ve denetim izi:</b> ham veri, özgün dil metni, zaman damgalı işlem geçmişi.</li>
+      </ul>
+    </div>
+    <div class="feature-card" style="background:#F7FAFC;">
+      <div class="head"><span class="dot" style="background:#C63C27;"></span><h3>Yönetici görünümü ve platform</h3></div>
+      <ul class="clean">
+        <li><b>ROI paneli:</b> varsayılan ~359 saat/ay tasarruf, ~1.437 ek muayene; formül ve varsayım notu.</li>
+        <li><b>Canlı oturum metrikleri:</b> toplam, triyaj dağılımı, diller ve motor dağılımı.</li>
+        <li><b>Öncelikli kuyruk:</b> Kırmızı → Sarı → Yeşil; hazır form önce; tahmini bekleme süresi.</li>
+        <li><b>Branş değiştirici:</b> Kardiyoloji, Ortopedi, KBB, Dahiliye; form ve HBYS anında değişir.</li>
+        <li><b>Hibrit AI yedeği:</b> Google Gemini sunucuda denenir; hata veya anahtar yoksa kural motoru devralır.</li>
+        <li><b>Yeni hasta bildirimi:</b> iki tonlu ses, ekran bildirimi ve notta kısa vurgu.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer"><span><b>PreTriage</b> · Proje Raporu · v3.0</span><span>Sayfa 5 / 9</span></div>
+</section>
+
+<!-- ================= PAGE 6 · MİMARİ + GÜVENLİK ================= -->
+<section class="sheet">
+  <div class="topline">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 17h5l2.3-5.8 4.2 11.6 2.6-5.8h6.9" fill="none" stroke="#5FE3C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div><strong>PreTriage</strong><span>Akıllı Ön Triyaj ve Ön Anamnez</span></div>
+    </div>
+    <span class="section-tag">07 · Mimari ve Klinik Güvenlik</span>
+  </div>
+
+  <h2 class="sec"><span class="secno">07</span> Sistem mimarisi, hibrit AI ve klinik güvenlik</h2>
+  <p class="lead" style="margin-bottom: 3.2mm;">Sistem iki katmandan oluşur: tarayıcıda çalışan bölünmüş arayüz ve Node.js ile çalışan bağımlılıksız yerel sunucu. Ortak kurallar (<b>public/core.js</b>) hem tarayıcıda hem sunucuda aynı şekilde kullanılır; böylece “önizleme” ile “kayıt” arasında kural farkı oluşmaz. <b>API anahtarı tarayıcıya hiçbir zaman verilmez;</b> üst çubukta sağlayıcı veya anahtar kontrolü yoktur — tarayıcı yalnızca yanıtları ve branşı gönderir.</p>
+
+  <div class="arch" style="margin-bottom: 1mm;">
+    <div class="arch-box">
+      <h3>Tarayıcı · public/</h3>
+      <p><b>app.js</b> hasta formu ve HBYS arayüzü<br><b>core.js</b> branşlar, triyaj, bayraklar, SOAP, FHIR<br><b>i18n.js</b> TR/EN/AR ve deyim sözlüğü</p>
+    </div>
+    <div class="arch-arrow" aria-hidden="true">⇄</div>
+    <div class="arch-box mid">
+      <h3>Yerel sunucu · server.js</h3>
+      <p>Statik dosyalar + güvenlik başlıkları (CSP, nosniff, X-Frame-Options) · <b>POST /api/summarize</b> · gövde boyutu ve şema doğrulaması · 20 sn zaman aşımı</p>
+    </div>
+    <div class="arch-arrow" aria-hidden="true">→</div>
+    <div class="arch-box edge">
+      <h3>Yapılandırma · lib/llm.js</h3>
+      <p><b>Google Gemini</b> (sunucu .env, varsayılan) veya isteğe bağlı diğer sağlayıcılar · yanıt doğrulama · hata → <b>Akıllı Kural Motoru</b> yedeği</p>
+    </div>
+  </div>
+  <div class="two wide-left" style="gap: 3.6mm; margin: 3.4mm 0 3.2mm;">
+    <div class="card">
+      <h3>Hibrit AI: yedi doğrulama katmanı</h3>
+      <ol class="layers">
+        <li><b>İzinli değer temizliği:</b> branşa ait olmayan seçenek ve aralık dışı ölçüm atılır.</li>
+        <li><b>Türkçe sistem istemi:</b> tanı, yorum, tedavi ve ilaç önerisi açıkça yasaklanır; serbest metindeki talimatlar yok sayılır.</li>
+        <li><b>JSON biçim kontrolü:</b> yalnızca dört anahtar; eksik, boş veya aşırı uzun alan reddedilir.</li>
+        <li><b>Klinik dil güvenlik filtresi:</b> Türkçe ve İngilizce tanı/tedavi kalıpları elenir.</li>
+        <li><b>Birebir sadakat:</b> şikayet, süre, şiddet, bölge, not, ilaç ve alerji kelimesi kelimesine korunmalıdır.</li>
+        <li><b>Seçilmeyen seçenek ve yeni kelime yasağı:</b> hastanın vermediği hiçbir içerik eklenemez.</li>
+        <li><b>Otomatik yedek:</b> herhangi bir katman veya sağlayıcı hatasında deterministik kural motoru devreye girer.</li>
+      </ol>
+    </div>
+    <div class="stack">
+      <div class="card navy">
+        <h3>Klinik güvenlik sözleşmesi</h3>
+        <ul class="clean">
+          <li>Not hekim onayına kadar <b>taslaktır</b>; onaylanınca kilitlenir.</li>
+          <li>Triyaj ve bayraklar <b>tanı değil</b>, önceliklendirme ve dikkat çekme aracıdır.</li>
+          <li>Hasta beyanı ölçümler “hekim doğrulamalı” etiketiyle ayrılır.</li>
+          <li>Kırmızı bayrakta hastaya <b>112</b> yönlendirmesi gösterilir.</li>
+        </ul>
+      </div>
+      <div class="card tint">
+        <h3>Gizlilik ve KVKK</h3>
+        <p class="small">Veriler yalnızca tarayıcı belleğinde ve istek süresince işlenir; harici veritabanı yoktur. KVKK onayı metin sürümü ve zaman damgasıyla denetim izine geçer. Bu bir demo prototipidir; gerçek kullanım için kurum politikaları ve hukuk onayı gerekir.</p>
+      </div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="assets/app-red-1440.png" alt="Kırmızı bayraklı demo vakasında HBYS ekranı: triyaj rozeti, klinik bayraklar, önceki ziyaret karşılaştırması ve not kartı" style="height: 42mm; object-fit: cover; object-position: top center;">
+    <figcaption><b>Şekil 1 —</b> Kırmızı bayraklı demo vakasında HBYS ekranı: triyaj rozeti, klinik bayraklar, önceki ziyaret karşılaştırması ve dört bölümlü not.</figcaption>
+  </figure>
+
+  <div class="footer"><span><b>PreTriage</b> · Proje Raporu · v3.0</span><span>Sayfa 6 / 9</span></div>
+</section>
+
+<!-- ================= PAGE 7 · TEST + VERİ ================= -->
+<section class="sheet">
+  <div class="topline">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 17h5l2.3-5.8 4.2 11.6 2.6-5.8h6.9" fill="none" stroke="#5FE3C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div><strong>PreTriage</strong><span>Akıllı Ön Triyaj ve Ön Anamnez</span></div>
+    </div>
+    <span class="section-tag">08 · Test, Doğrulama ve Veri</span>
+  </div>
+
+  <h2 class="sec"><span class="secno">08</span> Test, doğrulama ve veri setleri</h2>
+  <p class="lead" style="margin-bottom: 3mm;">Projede “çalışıyor gibi görünmek” yeterli sayılmadı: her özellik birim testleri, tarayıcıda uçtan uca senaryolar, erişilebilirlik taraması ve gerçek ekran görüntüleriyle doğrulandı. Aşağıdaki sonuçlar v3.0 teslim anındaki son koşulara aittir.</p>
+
+  <div class="stat-row" style="margin-bottom: 3.6mm;">
+    <div class="stat"><strong>54/54</strong><span>birim + entegrasyon testi</span></div>
+    <div class="stat"><strong>79/79</strong><span>Playwright uçtan uca kontrol</span></div>
+    <div class="stat"><strong>0</strong><span>axe-core ihlali (15 durum)</span></div>
+    <div class="stat"><strong>4</strong><span>viewport katlanma kontrolü</span></div>
+    <div class="stat"><strong>3</strong><span>referans veri seti</span></div>
+  </div>
+
+  <table class="tbl" style="margin-bottom: 3.6mm;">
+    <thead><tr><th style="width:34mm;">Test seti</th><th>Kapsam</th><th style="width:24mm;">Sonuç</th></tr></thead>
+    <tbody>
+      <tr><td>npm test</td><td>Branşlar, triyaj, alerji kapısı, çapraz reaktivite, koşullu sorular, zaman çizelgesi, fark, FHIR şema doğrulama, LLM doğrulama ve sağlayıcı adaptörleri (Google Gemini dahil), sunucu tarafı anahtar ve sızıntı kontrolleri, HTTP güvenliği, TR/EN/AR i18n</td><td class="ok">54 / 54 geçti</td></tr>
+      <tr><td>verify10</td><td>15 yeni özelliğin tamamı: alerji kapısı ve reaksiyon, çapraz reaktivite, hamilelik/erişilebilirlik koşulları, son tetkikler, fark, protokol listesi, önceki ziyaret, eksik veri, öncelikli kuyruk, FHIR indirme ve doğrulama, KVKK sürüm kaydı, üç dil, katlanma çizgisi</td><td class="ok">66 / 66 geçti</td></tr>
+      <tr><td>verify10b</td><td>LLM modu, Kural ↔ LLM karşılaştırma penceresi, sağlayıcı reddinde yedek mod ve gerekçeli devre dışı düğme</td><td class="ok">13 / 13 geçti</td></tr>
+      <tr><td>Regresyon setleri</td><td>Taslak/nihai PDF yazdırma ve yedek pencere; uç durumlar, yarış koşulları, 12 branş×dil matrisi; adaptif adım, ölçümler, SOAP, ROI; belge yükleme, ses, mobil düzen</td><td class="ok">0 hata</td></tr>
+      <tr><td>axe-core</td><td>WCAG 2.0/2.1/2.2 A + AA; başlangıç, kayıt, onay, çekmece, ROI, Arapça form, mobil, yeni adımlar, fark penceresi, öncelikli kuyruk</td><td class="ok">15 durum · 0 ihlal</td></tr>
+      <tr><td>Düzen</td><td>1366×768, 1440×900, 1536×864 ve 1920×1080'de onay ve PDF düğmeleri katlanma çizgisinin üstünde; 390×844 mobil taşma yok</td><td class="ok">Uygun</td></tr>
+    </tbody>
+  </table>
+
+  <div class="two" style="gap: 3.6mm; align-items: start;">
+    <div class="stack">
+      <div class="card tint">
+        <h3>Veri setleri ve rolleri</h3>
+        <ul class="clean">
+          <li><b>MTSamples (4.999 not):</b> klinik not yapısı ve branş dağılımı için format referansı; ham metin uygulamaya kopyalanmadı.</li>
+          <li><b>Synthea (112 sentetik hasta):</b> kronik hastalık, ilaç ve demografi örüntüleri için ilham; gerçek hasta içermez.</li>
+          <li><b>MIMIC-IV-ED Demo v2.2 (222 triyaj satırı):</b> triyaj şikayet etiketleri ve kırmızı bayrak birliktelikleri; vital veya sonuç kopyalanmadı.</li>
+        </ul>
+        <p class="small" style="margin-top: 2mm;">Veri setleri yalnızca senaryo tasarımına rehberlik etti; çalışan uygulama bu dosyaları okumaz ve hiçbir veriyi dışarıya göndermez.</p>
+      </div>
+    </div>
+    <figure>
+      <img src="assets/app-compare-ai.png" alt="Kural motoru ile doğrulanmış LLM taslağının yan yana karşılaştırıldığı pencere">
+      <figcaption><b>Şekil 2 —</b> Kural ↔ LLM karşılaştırma penceresi: solda deterministik kural çıktısı, sağda doğrulama katmanlarından geçmiş LLM taslağı; eklenen ve çıkarılan satırlar renkle işaretlenir.</figcaption>
+    </figure>
+  </div>
+
+  <div class="footer"><span><b>PreTriage</b> · Proje Raporu · v3.0</span><span>Sayfa 7 / 9</span></div>
+</section>
+
+<!-- ================= PAGE 8 · SONUÇ + KAYNAKÇA ================= -->
+<section class="sheet">
+  <div class="topline">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 17h5l2.3-5.8 4.2 11.6 2.6-5.8h6.9" fill="none" stroke="#5FE3C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div><strong>PreTriage</strong><span>Akıllı Ön Triyaj ve Ön Anamnez</span></div>
+    </div>
+    <span class="section-tag">09 · Sonuç ve Değerlendirme</span>
+  </div>
+
+  <h2 class="sec"><span class="secno">09</span> Sonuç</h2>
+  <p class="lead">PreTriage ile bir fikri yalnızca slaytta anlatmakla kalmayıp <b>tek komutla açılan, uçtan uca çalışan ve test edilmiş bir ürüne</b> dönüştürdük. Proje boyunca öğrendiğimiz en önemli şey, yapay zekâyı sağlık gibi yüksek riskli bir alanda kullanmanın anahtarının daha büyük bir model değil; <b>açık kurallar, doğrulanabilir çıktı ve çalışan bir yedek yol</b> olduğuydu.</p>
+  <div class="two" style="margin-bottom: 3.6mm;">
+    <div class="card">
+      <h3>Elde ettiklerimiz</h3>
+      <ul class="clean">
+        <li><b>Çalışan ürün:</b> 37 özellik, 4 branş, 3 dil, 7 adımlı form ve bölünmüş HBYS ekranı.</li>
+        <li><b>Güvenli hibrit AI:</b> yedi doğrulama katmanı, sunucu tarafı Google Gemini ve otomatik kural motoru yedeği.</li>
+        <li><b>Standart çıktılar:</b> dört bölümlü not, SOAP, taslak/nihai PDF, FHIR R4 Bundle ve şema doğrulaması.</li>
+        <li><b>Ölçülebilir kalite:</b> 54 birim testi, 79 uçtan uca kontrol, 15 ekranda sıfır erişilebilirlik ihlali.</li>
+        <li><b>Ekip çalışması:</b> Ahmet kod geliştirmeyi, Öymen araştırma ve yeni özellik listesini, Taha rapor ve PDF üretimini yürüttü.</li>
+      </ul>
+    </div>
+    <div class="card warm">
+      <h3>Sonraki adımlar</h3>
+      <ul class="clean dash">
+        <li>Gerçek HBYS ve FHIR sunucusuyla okuma/yazma entegrasyonu; SMART-on-FHIR kapsamları.</li>
+        <li>Kimlik doğrulama, rol tabanlı erişim, kalıcı kayıt ve değiştirilemez denetim günlüğü.</li>
+        <li>WhatsApp/SMS daveti, bekleme odası QR kodu ve tablet/kiosk modu.</li>
+        <li>Klinik danışmanlarla triyaj eşikleri ve soru bankasının doğrulanması.</li>
+        <li>Google Gemini'nin canlı anahtarla uçtan uca testi ve daha fazla dil desteği.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="closing" style="margin-bottom: 4.4mm;">
+    <span class="label">TEK CÜMLEDE PRETRİAGE</span>
+    <p>“Hasta muayeneden önce 30 saniyede bilgi veriyor; hekim ekranına tanı içermeyen, önceliklendirilmiş Türkçe bir not düşüyor. Yapay zekâ çökse bile sistem çalışmaya devam ediyor.”</p>
+  </div>
+
+  <div class="card warm" style="margin-top: 4mm;">
+    <h3>Dürüst sınırlar</h3>
+    <p style="margin: 0;">PreTriage bir hackathon prototipidir; <b>tıbbi cihaz değildir</b> ve klinik kararın yerine geçmez. Tek sahte hasta (M. K., 48) ve sınırlı demo vakası vardır; oturum bellekte tutulur, gerçek HBYS yazımı, kimlik doğrulama ve kalıcı denetim kaydı yoktur. Google Gemini yolu sahte sağlayıcı yanıtlarıyla test edilmiştir; canlı kullanım için sunucu tarafında <b>.env</b> içine geçerli bir anahtar yazılmalıdır. Anahtar yoksa veya geçersizse kural motoru devralır; PDF tarayıcının yazdırma penceresiyle üretilir.</p>
+  </div>
+
+  <div class="footer"><span><b>PreTriage</b> · Proje Raporu · v3.0</span><span>Sayfa 8 / 9</span></div>
+</section>
+
+<!-- ================= PAGE 9 · KAYNAKÇA + EK ================= -->
+<section class="sheet">
+  <div class="topline">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 17h5l2.3-5.8 4.2 11.6 2.6-5.8h6.9" fill="none" stroke="#5FE3C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div><strong>PreTriage</strong><span>Akıllı Ön Triyaj ve Ön Anamnez</span></div>
+    </div>
+    <span class="section-tag">Kaynakça ve Ekip</span>
+  </div>
+
+  <h2 class="sec"><span class="secno">K</span> Kaynakça</h2>
+  <p class="lead" style="margin-bottom: 3.4mm;">Projede yararlanılan açık veri setleri, standartlar, API belgeleri ve karşılaştırma kaynakları aşağıda listelenmiştir. Veri setlerinin lisans ve kullanım notları <b>datasets/README.md</b> dosyasında ayrıntılı olarak yer alır.</p>
+
+  <ol class="refs" style="gap: 2.2mm;">
+    <li><b>MTSamples</b> — harishnair04/mtsamples, Hugging Face Datasets. <code>https://huggingface.co/datasets/harishnair04/mtsamples</code></li>
+    <li><b>Synthea Sample Data</b> — MITRE, synthetichealth/synthea-sample-data (güncel CSV paketi). <code>https://github.com/synthetichealth/synthea-sample-data/tree/main/downloads/latest</code></li>
+    <li><b>MIMIC-IV-ED Demo v2.2</b> — PhysioNet (ODbL lisanslı, kimliği gizlenmiş demo alt kümesi). <code>https://physionet.org/content/mimic-iv-ed-demo/2.2/</code></li>
+    <li><b>HL7 FHIR R4</b> — Bundle, Patient, Practitioner, QuestionnaireResponse, Observation ve DetectedIssue kaynakları. <code>https://hl7.org/fhir/R4/</code></li>
+    <li><b>Google Gemini API</b> — Generative Language API, generateContent uç noktası ve API anahtarı güvenliği. <code>https://ai.google.dev/api/generate-content</code></li>
+    <li><b>KVKK</b> — Kişisel Verilerin Korunması Kanunu ve aydınlatma yükümlülüğü hakkında kurumsal bilgi. <code>https://www.kvkk.gov.tr/</code></li>
+    <li><b>Infermedica, Scribeberry, Phreesia, Clearstep</b> — hasta ön görüşme ve dijital triyaj ürün incelemeleri; ayrıntılı karşılaştırma için <b>docs/benchmark.md</b>.</li>
+    <li><b>CSIRO AEHRC Smart Forms</b> — FHIR Questionnaire / QuestionnaireResponse tabanlı form motoru. <code>https://smartforms.csiro.au/docs/</code></li>
+    <li><b>Proje iç belgeleri</b> — <b>README.md</b>, <b>docs/benchmark.md</b>, <b>datasets/README.md</b> ve kaynak kod (<b>public/core.js</b>, <b>lib/llm.js</b>, <b>server.js</b>).</li>
+    <li><b>Ekip katkıları</b> — <b>Ahmet:</b> kod geliştirme · <b>Öymen:</b> araştırma ve yeni özellik listesi · <b>Taha:</b> rapor, metin ve PDF üretimi.</li>
+  </ol>
+
+  <h2 class="sec" style="font-size: 15pt; margin: 4.4mm 0 2.6mm;"><span class="secno" style="min-width: 9mm; height: 6.2mm; font-size: 9pt;">E</span> Ekip ve Görev Dağılımı</h2>
+  <div class="three" style="gap: 3mm;">
+    <div class="card" style="padding: 3.4mm 3.8mm; border-top: 1mm solid #0E9484;">
+      <p class="label" style="margin-bottom: .8mm;">AHMET</p>
+      <h3 style="margin-bottom: 1.2mm;">Kod geliştirme</h3>
+      <p class="small" style="margin: 0;">Uygulamanın kodunu yazdı: bölünmüş ekran, 7 adımlı hasta formu, kural motoru, hibrit AI doğrulama katmanları, sunucu ve testler.</p>
+    </div>
+    <div class="card" style="padding: 3.4mm 3.8mm; border-top: 1mm solid #0E9484;">
+      <p class="label" style="margin-bottom: .8mm;">ÖYMEN</p>
+      <h3 style="margin-bottom: 1.2mm;">Araştırma ve planlama</h3>
+      <p class="small" style="margin: 0;">Kaynak ve rakip araştırmasını yaptı; eklenebilecek yeni özellikleri listeledi ve geliştirme sürecine destek verdi.</p>
+    </div>
+    <div class="card" style="padding: 3.4mm 3.8mm; border-top: 1mm solid #0E9484;">
+      <p class="label" style="margin-bottom: .8mm;">TAHA</p>
+      <h3 style="margin-bottom: 1.2mm;">Rapor, metin ve PDF</h3>
+      <p class="small" style="margin: 0;">Raporları, sunum metinlerini ve dokümantasyon yazılarını yazdı; PDF'leri ve görsel düzenlemeleri oluşturdu.</p>
+    </div>
+  </div>
+
+  <div class="card tint" style="margin-top: 3.4mm; padding: 3.2mm 4mm;">
+    <p class="small" style="margin: 0;"><b>Çalıştırma:</b> <b>node server.js</b> → <b>http://localhost:3000</b> · Jüri Demo Vakasını Doldur → HBYS'ye Tek Tıkla Onayla → PDF / Yazdır. <b>Projenin üç değişmezi:</b> tanı koymaz, ilaç veya tedavi önermez, hastanın vermediği bilgiyi eklemez; hekim onayı olmadan kilitlenmez.</p>
+  </div>
+
+  <p class="small" style="margin-top: auto; padding-top: 3mm; border-top: 1px dashed #D5E0E9; display: flex; justify-content: space-between;"><span><b>PreTriage</b> — Akıllı Ön Triyaj ve Ön Anamnez SaaS · Ahmet, Öymen, Taha</span><span>Tek komut · bağımlılık yok · hibrit AI + kural motoru</span></p>
+
+  <div class="footer"><span><b>PreTriage</b> · Proje Raporu · v3.0</span><span>Sayfa 9 / 9</span></div>
+</section>
+
+</body>
+</html>

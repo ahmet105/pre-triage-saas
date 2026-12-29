@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>PreTriage — Ekran Sunum Metni</title>
+<style>
+  @font-face { font-family: 'Manrope'; src: url('../public/fonts/manrope-latin.woff2') format('woff2'); font-weight: 400 800; font-style: normal; }
+  @font-face { font-family: 'Instrument Serif'; src: url('../public/fonts/instrument-serif-latin.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #233D54; font-family: 'Manrope', 'Segoe UI', Arial, sans-serif; font-size: 10pt; line-height: 1.5; }
+  p { margin: 0 0 2.2mm; }
+  .hero { margin: 0 0 7mm; padding: 9mm 10mm 8.5mm; border-radius: 5mm; background: radial-gradient(120% 130% at 88% 8%, #154565 0%, #0A2238 55%, #071A2B 100%); color: #fff; break-inside: avoid; }
+  .hero .brand { display: flex; align-items: center; gap: 2.8mm; margin-bottom: 7mm; }
+  .hero .brand .mark { width: 8.4mm; height: 8.4mm; border-radius: 2.5mm; background: #0F9D8A; display: grid; place-items: center; }
+  .hero .brand .mark svg { width: 6mm; height: 6mm; }
+  .hero .brand strong { display: block; font-size: 11.5pt; font-weight: 800; line-height: 1.05; }
+  .hero .brand span { display: block; font-size: 9pt; font-weight: 600; color: #A9D3E0; margin-top: .6mm; }
+  .hero .kicker { margin: 0 0 2mm; font-size: 9.2pt; font-weight: 800; letter-spacing: .08em; color: #7DEBD9; }
+  .hero h1 { margin: 0 0 2.6mm; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 27pt; line-height: 1.05; color: #F7FBFC; }
+  .hero .sub { margin: 0; max-width: 160mm; font-size: 9.8pt; line-height: 1.5; color: #C9DEE8; }
+  .hero .pills { display: flex; flex-wrap: wrap; gap: 1.8mm; margin-top: 4.5mm; }
+  .hero .pills span { padding: 1.2mm 2.6mm; border-radius: 99px; border: 1px solid rgba(125,235,217,.32); background: rgba(255,255,255,.07); font-size: 9pt; font-weight: 700; color: #D8F5F1; }
+
+  h2.sec { display: flex; align-items: center; gap: 3mm; margin: 7mm 0 3.2mm; padding-bottom: 2.2mm; border-bottom: 1.5px solid #DCE5ED; font-size: 15.5pt; font-weight: 800; letter-spacing: -.025em; color: #0D2539; break-after: avoid; }
+  h2.sec .n { flex: none; width: 8mm; height: 8mm; border-radius: 2.4mm; background: #0B2B45; color: #fff; display: grid; place-items: center; font-size: 10.5pt; font-weight: 800; }
+  h2.sec small { margin-left: auto; font-size: 9pt; font-weight: 700; color: #0A7C6F; background: #E4F5F1; border: 1px solid #C4E8E0; padding: 1mm 2.4mm; border-radius: 99px; white-space: nowrap; }
+  h3.sub { margin: 4mm 0 2mm; font-size: 11pt; font-weight: 800; color: #0D2539; break-after: avoid; }
+  .intro { margin: 0 0 3.5mm; font-size: 10pt; line-height: 1.5; color: #31485E; }
+
+  .cue { margin: 0 0 3.4mm; padding: 3.8mm 4.4mm; border: 1px solid #DFE7EE; border-radius: 3.6mm; background: #fff; break-inside: avoid; box-shadow: 0 1px 2px rgba(10,34,57,.03); }
+  .cue-line { display: flex; gap: 2.8mm; align-items: flex-start; margin-bottom: 2.2mm; }
+  .cue-line:last-child { margin-bottom: 0; }
+  .cue-tag { flex: none; width: 19mm; margin-top: .3mm; padding: 1mm 0; border-radius: 99px; text-align: center; font-size: 9pt; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+  .cue-tag.screen { background: #EAF1F7; color: #1B4B6B; }
+  .cue-tag.click { background: #E4F5F1; color: #0A6F64; }
+  .cue-tag.say { background: #FFF4E3; color: #8A5410; }
+  .cue-tag.ask { background: #F1ECFB; color: #513A8E; }
+  .cue-line p { flex: 1; margin: 0; font-size: 9.8pt; line-height: 1.52; color: #31485E; }
+  .cue-line p b { color: #17324A; font-weight: 800; }
+  .cue-line.say p { font-size: 10.2pt; font-weight: 600; color: #17324A; }
+
+  .callout { margin: 0 0 3.6mm; padding: 3.6mm 4.2mm; border-radius: 3.4mm; break-inside: avoid; font-size: 9.8pt; line-height: 1.52; font-weight: 600; }
+  .callout b { font-weight: 800; }
+  .callout.mint { background: #EAF8F5; border: 1px solid #BFE6DE; color: #0B4E47; }
+  .callout.cream { background: #FFF8EC; border: 1px solid #F0D9B5; color: #6B4616; }
+  .callout.red { background: #FFF4EF; border: 1px solid #F0C0B3; color: #7E2E1B; }
+  .callout.navy { background: #0A2238; border: 1px solid #0A2238; color: #F2FAFC; }
+  .callout.navy b { color: #8FF0E2; }
+
+  .tips { display: grid; grid-template-columns: 1fr 1fr; gap: 2.8mm; margin-top: 2mm; }
+  .tip { padding: 3.4mm 3.8mm; border-radius: 3.4mm; border: 1px solid #DFE7EE; background: #F8FAFC; break-inside: avoid; }
+  .tip .no { display: inline-grid; place-items: center; width: 6mm; height: 6mm; border-radius: 50%; background: #0A7C6F; color: #fff; font-size: 9pt; font-weight: 800; margin-bottom: 1.4mm; }
+  .tip p { margin: 0; font-size: 9.2pt; line-height: 1.48; color: #31485E; }
+  .tip p b { color: #17324A; }
+
+  .closing { margin-top: 4mm; padding: 6mm 7mm; border-radius: 4.4mm; background: linear-gradient(135deg, #0A2B44, #0D3D58); color: #fff; break-inside: avoid; }
+  .closing .label { font-size: 9.2pt; font-weight: 800; letter-spacing: .07em; color: #7DEBD9; margin-bottom: 1.8mm; }
+  .closing p { margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 18pt; line-height: 1.22; color: #F7FBFC; }
+  .footnote { margin-top: 4mm; padding-top: 2.6mm; border-top: 1px solid #DCE5ED; font-size: 9.2pt; line-height: 1.5; color: #566C80; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="brand">
+    <span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 17h5l2.3-5.8 4.2 11.6 2.6-5.8h6.9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <div><strong>PreTriage</strong><span>Akıllı Ön Triyaj ve Ön Anamnez Prototipi</span></div>
+  </div>
+  <h1>PreTriage’ı ekranda anlatma metni</h1>
+  <p class="sub">Ekrana yansıtarak özellik tanıtımı için tıklama sırasına göre hazırlanmış 8–9 dakikalık konuşma metni. Her adımda ne görüneceği, neye basacağın ve tam olarak ne söyleyeceğin yazılı. Ekrana bakınca sıradaki hamleni bileceksin.</p>
+  <div class="pills"><span>Açılış · 45 sn</span><span>Telefon formu · 2 dk</span><span>HBYS ekranı · 3 dk</span><span>Dil + branş · 1,5 dk</span><span>Yapay zekâ · 1 dk</span><span>Kapanış · 45 sn</span></div>
+</div>
+
+<h2 class="sec"><span class="n">0</span>Açılış — henüz hiçbir şeye basmadan<small>45 sn</small></h2>
+<div class="cue">
+  <div class="cue-line"><span class="cue-tag screen">EKRANDA</span><p>Uygulamanın açılış hali: solda telefon, sağda boş HBYS ekranı.</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Hocam bu PreTriage; poliklinikler için akıllı ön triyaj ve ön anamnez prototipi. Solda hastanın muayeneden önce telefonundan dolduracağı form, sağda doktorun HBYS ekranı var. Temel fikrim şu: hasta 30 saniyede bilgi veriyor, sistem bunu tanı içermeyen, önceliklendirilmiş ve Türkçe yapılandırılmış bir ön anamnez notuna çeviriyor; doktor tek tıkla inceleyip onaylıyor. Yapay zekâ opsiyonel; çökse bile sistem kural motoruyla çalışmaya devam ediyor.”</p></div>
+</div>
+
+<h2 class="sec"><span class="n">1</span>Hasta tarafı — telefon formu<small>2–2,5 dk</small></h2>
+
+<div class="cue">
+  <div class="cue-line"><span class="cue-tag screen">EKRANDA</span><p>Telefonun en üstünde WhatsApp tarzı randevu bildirimi: “Sayın M. K., yarınki Kardiyoloji #2 randevunuz öncesi 30 saniyelik ön anamnez formunuzu doldurabilirsiniz.”</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Hasta uygulama indirmiyor; randevu öncesi WhatsApp veya SMS ile gelen bildirimden forma giriyor. Form tamamen çiplik: yazmak yerine dokunarak ilerliyor.”</p></div>
+  <div class="cue-line"><span class="cue-tag click">TIKLA</span><p><b>Formu doldur</b> → <b>Göğüs sıkışması</b> seç. Hemen altında <b>vücut haritası</b> açılır.</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Şikayet olarak göğüs sıkışmasını seçtiğimde vücut haritası açılıyor; hasta ağrının yerini siluet üzerine dokunarak işaretliyor. Sol kolu ve göğsü işaretleyeyim. Bu bölgeler doktor notuna ve FHIR çıktısına ayrı bir veri olarak gidiyor.”</p></div>
+  <div class="cue-line"><span class="cue-tag click">TIKLA</span><p><b>Sol kol</b> + <b>Göğüs / göğüs kemiği</b> işaretle → <b>Devam</b> → <b>Bugün başladı</b> → <b>Devam</b> → <b>Dinlenirken de devam ediyor</b> → <b>Devam</b>.</p></div>
+</div>
+
+<div class="cue">
+  <div class="cue-line"><span class="cue-tag screen">EKRANDA</span><p>Uyarı semptomları adımı: sol kola/çeneye yayılan ağrı, soğuk terleme, bayılacak gibi olma hissi, Hiçbiri.</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Dördüncü adım güvenlik adımı. ‘Hiçbiri’ ile diğerleri birbirini dışlıyor; somut bir uyarı semptomu seçilirse ‘Hiçbiri’ otomatik temizleniyor. Şimdi soğuk terlemeyi seçeyim; alttaki uyarı metni de hemen değişiyor.”</p></div>
+  <div class="cue-line"><span class="cue-tag click">TIKLA</span><p><b>Soğuk terleme</b> → <b>Devam</b>.</p></div>
+</div>
+
+<div class="cue">
+  <div class="cue-line"><span class="cue-tag screen">EKRANDA</span><p>“Ek bilgiler” adımı: 0–10 ağrı çipleri, “Size özel soru” kutusu, evde ölçülen değerler (ateş, nabız, tansiyon, oksijen).</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Beşinci adım adaptif adım. Önce ağrı şiddetini 0–10 arasında soruyorum. Sonra hastanın önceki yanıtlarına göre değişen tek bir hedefli soru geliyor: göğüs sıkışmasında ‘nefes alıp vermekle değişiyor mu?’ diye soruyor. Şikayeti çarpıntı yapsaydım soru ‘çarpıntı aniden mi başlıyor?’ olacaktı. Altta isteğe bağlı ev ölçümleri var: ateş, nabız, tansiyon, oksijen. Bunlar hasta beyanıdır; doktor ekranında ‘hekim doğrulanmalı’ etiketiyle görünür ve triyaj puanını tek başına değiştirmez.”</p></div>
+  <div class="cue-line"><span class="cue-tag click">TIKLA</span><p><b>7</b>’ye, <b>Nefes almakla artıyor</b>’a bas; istersen ölçüm örneklerini göster (38,2 / 118 / 182 / 104 / 93) → <b>Devam</b>.</p></div>
+</div>
+
+<div class="cue">
+  <div class="cue-line"><span class="cue-tag screen">EKRANDA</span><p>Tıbbi geçmiş adımı: düzenli ilaçlar / kronik hastalıklar ve bilinen alerjiler için iki ayrı alan; altında hızlı doldurma çipleri.</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Altıncı adımda tıbbi geçmiş ve alerjiler ayrı ayrı soruluyor; çünkü alerji bizim için ayrı bir güvenlik bayrağı. ‘Penisilin alerjisi’ ve ‘Kan sulandırıcı kullanıyorum’ çiplerine dokunarak hızlıca doldurabiliyorum.”</p></div>
+  <div class="cue-line"><span class="cue-tag click">TIKLA</span><p>Hızlı çiplerden <b>Kan sulandırıcı kullanıyorum</b> ve <b>Penisilin alerjisi</b> → <b>Devam</b>.</p></div>
+</div>
+
+<div class="cue">
+  <div class="cue-line"><span class="cue-tag screen">EKRANDA</span><p>Son adım: ek not alanı, <b>Sesle anlat</b>, <b>Fotoğraf seç / Örnek rapor ekle</b> ve gönder butonunun hemen üstünde <b>KVKK onay kutusu</b>.</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Son adımda ek not var. Yazmak istemeyen hasta ‘Sesle anlat’ ile mikrofona konuşabiliyor; tarayıcının konuşma tanımasını kullanıyor ve hasta hangi dildeyse o dilde dinliyor. Ayrıca elindeki tahlil veya EKG fotoğrafını ekleyebiliyor; ‘Örnek rapor ekle’ ile demo EKG belgesi yükleyebiliyor. En altta KVKK aydınlatma metni var; onay kutusu işaretlenmeden gönder butonu açılmıyor. Ben onaylayıp göndereyim.”</p></div>
+  <div class="cue-line"><span class="cue-tag click">TIKLA</span><p><b>Örnek rapor ekle</b> → KVKK kutusunu işaretle → (istersen kısa not yaz) → <b>Formu Gönder ve HBYS’ye Aktar</b>.</p></div>
+  <div class="cue-line"><span class="cue-tag screen">EKRANDA</span><p>Telefon “Sağlık ekibinize iletildi” ekranına döner; kırmızı bayraklı olduğu için 112 yönlendirmesi çıkar. Sağ panelde kısa çan sesi, “Yeni hasta ön anamnezi geldi” bildirimi ve not kartında yeşil parıltı olur.</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Hasta formu gönderdiği anda doktor tarafına yumuşak bir bildirim sesi düşüyor ve yeni not kısa süre vurgulanıyor. Hastaya da kırmızı bayrak bildirdiği için acil durumda 112’yi araması gerektiği bilgisi gösteriliyor.”</p></div>
+</div>
+
+<h2 class="sec"><span class="n">2</span>Doktor tarafı — HBYS ekranı<small>3 dk</small></h2>
+
+<div class="cue">
+  <div class="cue-line"><span class="cue-tag screen">EKRANDA</span><p>Hasta kartı: M. K., 48 yaş, Kardiyoloji #2; sağda “~3,5 dk / başvuru” rozeti. Altında kırmızı triyaj rozeti: <b>Kırmızı · Acil Değerlendirme Önceliği · 100/100</b>.</p></div>
+  <div class="cue-line"><span class="cue-tag click">TIKLA</span><p>Triyaj rozetine bas → “Triyaj Nasıl Hesaplandı?” penceresini göster → <b>Kapat</b>.</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Kural tamamen açık: herhangi bir uyarı semptomu kırmızıya çıkarıyor; 85 puan, ek her uyarı semptomu için 5, istirahatte de sürüyorsa 10 puan ekleniyor. Uyarı yoksa istirahatte sürme veya üçten fazla şikayet sarı; diğerleri yeşil. Yani kara kutu değil, açıklanabilir bir önceliklendirme.”</p></div>
+</div>
+
+<div class="cue">
+  <div class="cue-line"><span class="cue-tag screen">EKRANDA</span><p>Kırmızı uyarı kutusu; altında bayraklar: “Alerji bildirimi – Penisilin alerjisi”, “Düzenli ilaç / kronik hastalık – Hipertansiyon, Ramipril 5 mg” ve “Hasta belgesi – Demo_EKG…” çipi. Hasta kartının altında ölçüm satırı: “Ağrı 7/10 · TA 156/94 · Nabız 106 · SpO₂ %94 · Ateş 36,8°C · Ek yanıt: Değişmiyor”.</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Kırmızı uyarı kutusu hasta bildirdiği için otomatik çıktı. Yanındaki bayraklar ayrı bir güvenlik katmanı: alerji, düzenli ilaç ve yüklenen belge. Ölçüm satırında ağrı skoru, tansiyon, nabız, oksijen, ateş ve adaptif soruya verdiği yanıt var; anormal ölçümler kehribar renkte gösteriliyor. Dikkat edin, kan sulandırıcı kullanımı ile karın ağrısı gibi bir kombinasyonda ayrıca ‘ilaç–şikayet etkileşimi’ bayrağı da çıkıyor.”</p></div>
+</div>
+
+<div class="cue">
+  <div class="cue-line"><span class="cue-tag screen">EKRANDA</span><p>Not kartı: başlık, sağda motor rozeti “Akıllı Kural Motoru” ve kopyalama düğmesi; altında dört bölümlü not.</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Not otomatik olarak dört başlıkla doldu: ana şikayet ve süre, öykü özeti, tıbbi geçmiş ve ilaçlar, ilişkili uyarı semptomları. Alan tamamen düzenlenebilir; hekim istediği gibi değiştirebilir. Sağ üstteki rozet notun hangi motorla üretildiğini söylüyor: anahtar yokken Akıllı Kural Motoru. Yanındaki kopyalama düğmesiyle notu panoya alabiliyorum.”</p></div>
+  <div class="cue-line"><span class="cue-tag click">TIKLA</span><p>(Opsiyonel) <b>Hastanın Özgün Yanıtlarını Gör</b> → çekmecede ağrı şiddeti, adaptif yanıt, ölçümler, belgeler, işlem geçmişi (denetim izi) ve <b>FHIR R4 indir</b> düğmesini göster → kapat.</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Bu çekmece ham kayıt katmanı: Hastanın ne işaretlediğini değiştirmeden gösteriyor. Altta işlem geçmişi var; notun alınması, yapılandırılması, SOAP’a çevrilmesi, onaylanması gibi her adım zaman damgalı kaydediliyor. FHIR R4 indir düğmesi de notu ve ölçümleri standart FHIR kaynakları olarak dışa aktarıyor: hasta, anket yanıtı, LOINC kodlu gözlemler ve tespit edilen uyarılar.”</p></div>
+</div>
+
+<div class="cue">
+  <div class="cue-line"><span class="cue-tag click">TIKLA</span><p><b>SOAP Formatına Çevir</b> → kısa göster → <b>Dört Bölümlü Nota Dön</b>.</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Hekim isterse tek tıkla SOAP formatına geçebiliyor: Subjektif, Objektif, Değerlendirme, Plan. Ölçümler, ağrı skoru ve adaptif yanıt Objektif bölümüne işleniyor. Değerlendirme kısmında tanı yok; ‘hekim değerlendirmesi bekliyor’ yazıyor ve triyaj bilgisi ekleniyor.”</p></div>
+  <div class="cue-line"><span class="cue-tag screen">EKRANDA</span><p>Notun altında “Hekime Sorulması Önerilen Ek Sorular” ve “Hasta Belgeleri” kartları (biraz aşağı kaydır).</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Notun altında iki destek kartı var. Biri hekime muayenede sorabileceği 2–3 hedefli soru öneriyor; bunlar da kural tabanlı, tanı içermiyor. Diğeri hastanın yüklediği tahlil veya EKG fotoğrafının önizlemesi; tıklayınca büyüyor.”</p></div>
+</div>
+
+<div class="cue">
+  <div class="cue-line"><span class="cue-tag click">TIKLA</span><p><b>HBYS’ye Tek Tıkla Onayla</b> → yeşil onay bildirimi ve kilit gelir → <b>PDF / Yazdır</b>’a bas (istersen PDF önizlemesini göster).</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Hekim onaylayınca not kilitleniyor, salt okunur oluyor ve yeşil ‘onaylandı ve kilitlendi’ bildirimi çıkıyor; onaylayan hekim ve saat yazıyor. Artık PDF / Yazdır aktif: A4 klinik rapor başlığıyla; hasta bilgileri, triyaj, bayraklar, ölçümler, onaylı not, ek sorular ve imza alanıyla rapor alınabiliyor.”</p></div>
+</div>
+
+<div class="cue">
+  <div class="cue-line"><span class="cue-tag click">TIKLA</span><p><b>ROI</b> → varsayılan sonuçları göster → kapat.</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Üstteki ROI paneli yönetici tarafını gösteriyor: Günde 400 poliklinik muayenesi, %70 kullanım, 22 iş günü ve 15 dakikalık ortalama muayene süresi varsayımıyla ayda yaklaşık 359 saat hekim zamanı ve 1.437 ek muayene kapasitesi hesaplıyor. Altta ‘Bu oturum’ satırı da canlı istatistik veriyor: kaç ön anamnez geldi, kaçı kırmızı/sarı/yeşil, hangi diller ve hangi motor kullanıldı.”</p></div>
+  <div class="cue-line"><span class="cue-tag click">TIKLA</span><p><b>Sıradaki Hastalar</b> → kuyruğu göster → kapat.</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Sıradaki Hastalar çekmecesi bekleme odasını simüliyor: formu gönderenlerde yeşil tik ve gönderim saati, bekleyenlerde ‘Bekleniyor’ var. M. K. not gelmeden önce bekliyordu, şimdi 2/4 oldu.”</p></div>
+</div>
+
+<h2 class="sec"><span class="n">3</span>Dil ve branş — en etkileyici kısım<small>1,5 dk</small></h2>
+
+<div class="cue">
+  <div class="cue-line"><span class="cue-tag click">TIKLA</span><p>Baştan başla → telefondan <b>AR</b> (veya EN) seç → <b>Jüri Demo Vakasını Doldur</b>.</p></div>
+  <div class="cue-line"><span class="cue-tag screen">EKRANDA</span><p>Telefon sağdan sola Arapça; doktor notu yine Türkçe.</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Şimdi en sevdiğim kısım: hastanın dilini Arapça yapıyorum. Form, seçenekler, bildirim, KVKK metni ve başarı ekranı tamamen Arapça ve sağdan sola. Aynı vakayı gönderiyorum; doktor ekranına gelen not yine kusursuz Türkçe. Yapılandırılmış seçimler içeride ortak Türkçe değerlerle tutuluyor, serbest metinler yerleşik deyim sözlüğüyle eşleniyor. İngilizce için de aynısı geçerli. Doktor arayüzü her zaman Türkçe kalıyor.”</p></div>
+  <div class="cue-line"><span class="cue-tag click">TIKLA</span><p>Baştan başla → <b>Ortopedi</b> seç → <b>Jüri Demo Vakasını Doldur</b>.</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Üstteki branş seçici dinamik form motoru: Ortopedi’ye geçtiğimde telefon soruları ‘diz ağrısı, bel ağrısı, omuz ağrısı’ oluyor; kırmızı bayraklar ‘yük verememe, uyuşma, şekil bozukluğu’ olarak değişiyor; HBYS not başlığı ‘Ortopedi Ana Şikayet ve Ön Anamnez’ oluyor ve o branşın kendi takip soruları geliyor. KBB ve Dahiliye’de de aynı şekilde kendi soru setleri var.”</p></div>
+</div>
+
+<h2 class="sec"><span class="n">4</span>Yapay zekâ ve güvenlik<small>1 dk · anahtar girmeden anlatılabilir</small></h2>
+
+<div class="cue">
+  <div class="cue-line"><span class="cue-tag screen">EKRANDA</span><p>Üst çubuk: branş, sağlayıcı, API anahtarı alanı ve durum rozeti.</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Üstte isteğe bağlı LLM API anahtarı var. Boş bırakırsak hiçbir dış istek gitmiyor; her şey deterministik kural motoruyla yerelde çalışıyor. Anahtar girersem notu seçtiğim sağlayıcı yazıyor; ama LLM’in çıktısı hekime ulaşmadan önce yedi katmandan geçiyor: izinli değer kontrolü, Türkçe klinik kural istemi, JSON biçim kontrolü, tanı-tedavi dili filtresi, seçimlerin birebir korunması, yeni kelime uydurma yasağı ve hata halinde otomatik yedek. Herhangi biri başarısız olursa not kural motoruyla üretiliyor ve üstte ‘Yedek aktif’ yazıyor; demo hiçbir zaman kesilmiyor.”</p></div>
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Ayrıca LLM sadece dört bölümlü metni yazıyor. Triyaj, alerji ve ilaç etkileşimi, ek sorular, SOAP, FHIR ve PDF tamamen deterministik kurallarla hesaplanıyor. Yani tanı koyma riski taşıyan kısmı LLM’e bırakmıyoruz.”</p></div>
+</div>
+
+<h2 class="sec"><span class="n">5</span>Araştırma, sınırlar ve kapanış<small>45 sn</small></h2>
+
+<div class="cue">
+  <div class="cue-line say"><span class="cue-tag say">SÖYLE</span><p>“Bunu yaparken benzer sistemleri de inceledim: Infermedica, Scribeberry, Phreesia, Clearstep, CSIRO Smart Forms, OpenMRS ve Türkiye’den HBYS firmaları. Adaptif soruyu, vücut haritasını, açıklanabilir triyajı, FHIR’ı, acil yönlendirmeyi ve denetim izini bu incelemeden çıkardım. Olası hastalık listesi veya tedavi önerisi bilinçli olarak eklemedim; sertifikalı protokol ve psikolojik ölçekler klinik doğrulama gerektirdiği için kapsam dışı. Gerçek hastane için kimlik doğrulama, kalıcı kayıt, HBYS entegrasyonu ve KVKK süreçleri gerekir; bu bir tıbbi cihaz değil, çalışan bir ürün prototipi.”</p></div>
+</div>
+
+<div class="closing">
+  <div class="label">KAPANIŞ CÜMLESİ</div>
+  <p>“Amacım doktorun yerine karar vermek değil; doktor muayene odasına girmeden önce doğru hastayı, doğru öncelikle ve doğru bilgiyle karşılaştırmak. Teşekkürler.”</p>
+</div>
+
+<h2 class="sec"><span class="n">+</span>Sunum sırasında 5 pratik ipucu</h2>
+<div class="tips">
+  <div class="tip"><span class="no">1</span><p><b>F11</b> ile tam ekran yap; tarayıcı yakınlaştırması %100 kalsın. Gereksiz sekmeleri kapat.</p></div>
+  <div class="tip"><span class="no">2</span><p>Uzun anlatmak yerine her özellikte <b>bir tık + bir cümle</b> kuralına sadık kal; sözü ekrandaki değişiklikle eşleştir.</p></div>
+  <div class="tip"><span class="no">3</span><p>API anahtarını <b>boş bırak</b>; internet yavaşsa demo takılmasın. “İsterseniz API anahtarıyla da gösterebilirim” de, geç.</p></div>
+  <div class="tip"><span class="no">4</span><p>PDF’i önceden bir kez açıp kapat; yazdırma penceresi ilk seferde yavaş açılabilir.</p></div>
+  <div class="tip"><span class="no">5</span><p>Soru gelirse cevabı uzatma: <b>“Tanı koymuyor”</b>, <b>“LLM uydurursa kural motoruna düşüyor”</b>, <b>“veriler bellekte, gerçek hastane için entegrasyon gerekir”</b> — üçü çoğu soruyu karşılar.</p></div>
+  <div class="tip" style="background:#EEF8F5;border-color:#C7E8E0;"><span class="no" style="background:#0A2238;">✓</span><p><b>Sunumdan 5 dakika önce:</b> Ctrl+F5 ile tazele, bir kez demo doldur, PDF’i dene, <b>Baştan başla</b> ile sıfırla, sesin açık olduğundan emin ol.</p></div>
+</div>
+
+<p class="footnote">PreTriage · Ekran Sunum Metni &nbsp;·&nbsp; Uygulama: http://localhost:3000 &nbsp;·&nbsp; Ayrıntılı rapor: docs/benchmark.md</p>
+
+</body>
+</html>
